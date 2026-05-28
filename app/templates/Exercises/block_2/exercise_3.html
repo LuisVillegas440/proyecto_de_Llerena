@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_2" class="back-link">← Bloque 02</a>
+      <div class="block-tag">Bloque 02 · Ejercicio 3</div>
+      <h1>Clase con tipos de datos</h1>
+      <p class="block-desc">Método que retorna datos de str, list y dict.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Crea una clase con un método que declare un str, una list y un dict, y retorne el primer carácter, el último elemento y el valor de una clave.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_2.py</span>
+        </div>
+        <pre class="code-body">class DataExample:
+    def show_data(self):
+        text   = "Hello World"
+        fruits = ["Apple","Orange","Strawberry","Mango"]
+        student = {"name":"Marlon","age":"20","career":"Software"}
+        return {
+            "first_character": text[0],       # H
+            "last_fruit":      fruits[-1],    # Mango
+            "student_name":    student["name"] # Marlon
+        }</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_2/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_2" class="block-nav-next">Volver al Bloque 02 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

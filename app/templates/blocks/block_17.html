@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 17</div>
+      <h1>Mixins</h1>
+      <p class="block-desc">
+        Aprende a usar Mixins para agregar comportamientos reutilizables a tus clases.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué son los Mixins?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">🧩</div>
+          <h3>Reutilización de código</h3>
+          <p>
+            Los Mixins permiten compartir funcionalidades entre varias clases
+            sin duplicar métodos ni lógica.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">⚙️</div>
+          <h3>Herencia múltiple</h3>
+          <p>
+            Se utilizan como clases auxiliares para añadir comportamientos
+            específicos como validación, logging o exportación.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Mixins en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">mixins.py</span>
+        </div>
+
+        <pre class="code-body"><span class='kw'>class</span> <span class='cn'>LogMixin</span>:
+
+    <span class='kw'>def</span> <span class='fn'>log</span>(<span class='self'>self</span>, msg):
+        <span class='fn'>print</span>(<span class='str'>f'[LOG] {msg}'</span>)
+
+<span class='kw'>class</span> <span class='cn'>ValidaMixin</span>:
+
+    <span class='kw'>def</span> <span class='fn'>validar_edad</span>(<span class='self'>self</span>, edad):
+        <span class='kw'>return</span> <span class='num'>0</span> &lt; edad &lt; <span class='num'>120</span>
+
+<span class='kw'>class</span> <span class='cn'>Persona</span>(<span class='cn'>LogMixin</span>, <span class='cn'>ValidaMixin</span>):
+
+    <span class='kw'>def</span> <span class='fn'>__init__</span>(<span class='self'>self</span>, nombre, edad):
+
+        <span class='self'>self</span>.nombre = nombre
+
+        <span class='self'>self</span>.edad = (
+            edad <span class='kw'>if</span> <span class='self'>self</span>.<span class='fn'>validar_edad</span>(edad)
+            <span class='kw'>else</span> <span class='num'>0</span>
+        )</pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>Los Mixins agregan métodos reutilizables a múltiples clases</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>Ayudan a mantener el código modular y organizado</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>Son comunes en frameworks como Flask y Django</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_17/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Crear un Mixin</h3>
+          <p>Implementa un Mixin con un método reutilizable para imprimir mensajes.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_17/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Validación de datos</h3>
+          <p>Usa un Mixin para validar información dentro de una clase.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_17/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Herencia múltiple</h3>
+          <p>Combina varios Mixins dentro de una misma clase en Python.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_17" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Mixins: ¿de dónde viene el método?</h3>
+            <p>¿De qué clase o Mixin viene el método que se llama?</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_16" class="back-link">← Bloque 16</a>
+      <a href="/blocks/block_19" class="block-nav-next">Bloque 18 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

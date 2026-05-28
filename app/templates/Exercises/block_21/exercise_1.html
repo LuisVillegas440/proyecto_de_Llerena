@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_21" class="back-link">← Bloque 21</a>
+      <div class="block-tag">Bloque 21 · Ejercicio 1</div>
+      
+      <h1>Componente Práctico 1</h1>
+      <!-- TODO: enunciado en una línea -->
+      <p class="block-desc">Ejercicio Propuesto por el docente</p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box">
+        <span class="idea-label">Ejercicio</span>
+        <!-- TODO: pega el enunciado completo que dio el profesor -->
+        <p>EJERCICIOS FILA 1: 
+
+1. Identifica y nombra todas las relaciones UML presentes en el ejemplo integrado. 
+
+2. Agrega la clase Administrador(Persona) con atributo cargo. 
+¿Qué relación UML existe? 
+
+3. Crea la clase FacturaHospedaje con composición hacia DetalleFactura. </p>
+      </div>
+    </section>
+
+    <section class="concept-section">
+      <div class="section-label"> Codigo del ejercicio   </div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_21.py</span>
+        </div>
+        <!-- TODO: pega el código de la solución aquí (sin spans, se ve en monospace igual) -->
+        <pre class="code-body">
+
+   from abc import ABC, abstractmethod
+from flask import Blueprint, render_template
+
+
+class IGestion(ABC):
+
+    @abstractmethod
+    def registrar(self):
+        pass
+
+
+class Hotel:
+
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+
+class Persona:
+
+    def __init__(self, cedula, nombre):
+        self.cedula = cedula
+        self.nombre = nombre
+
+
+class Huesped(Persona):
+
+    def __init__(self, cedula, nombre, telefono):
+        super().__init__(cedula, nombre)
+        self.telefono = telefono
+
+
+class Administrador(Persona):
+
+    def __init__(self, cedula, nombre, cargo):
+        super().__init__(cedula, nombre)
+        self.cargo = cargo
+
+
+class Habitacion:
+
+    def __init__(self, numero, precio):
+        self.numero = numero
+        self.precio = precio
+
+
+class DetalleReserva:
+
+    def __init__(self, habitacion, dias):
+        self.habitacion = habitacion
+        self.dias = dias
+
+    def subtotal(self):
+        return self.habitacion.precio * self.dias
+
+
+class Reserva(IGestion):
+
+    def __init__(self, huesped):
+        self.huesped = huesped
+        self.detalles = []
+
+    def agregar_habitacion(self, habitacion, dias):
+        self.detalles.append(DetalleReserva(habitacion, dias))
+
+    def registrar(self, hotel):
+        return f"Hotel: {hotel.nombre}"
+
+    def total(self):
+        return sum(d.subtotal() for d in self.detalles)
+
+
+class DetalleFactura:
+
+    def __init__(self, descripcion, valor):
+        self.descripcion = descripcion
+        self.valor = valor
+
+
+class FacturaHospedaje:
+
+    def __init__(self):
+        self.detalles = []
+
+    def agregar_detalle(self, descripcion, valor):
+        self.detalles.append(DetalleFactura(descripcion, valor))
+
+    def total(self):
+        return sum(d.valor for d in self.detalles)
+
+
+def exercise_1():
+
+    admin = Administrador("0912345678", "Pedro", "Supervisor")
+
+    factura = FacturaHospedaje()
+
+    factura.agregar_detalle("Habitacion 101", 100)
+    factura.agregar_detalle("Habitacion 202", 80)
+
+    return [
+        {
+            "ejercicio": "Ejercicio 1",
+            "relacion_1": "Herencia: Huesped a Persona",
+            "relacion_2": "Herencia: Administrador a Persona",
+            "relacion_3": "Interfaz: Reserva a IGestion",
+            "relacion_4": "Agregacion: Reserva a Huesped",
+            "relacion_5": "Composicion: Reserva a DetalleReserva",
+            "relacion_6": "Asociacion: Reserva a Hotel"
+        },
+        {
+            "ejercicio": "Ejercicio 2",
+            "administrador": admin.nombre,
+            "cargo": admin.cargo,
+            "uml": "Herencia"
+        },
+        {
+            "ejercicio": "Ejercicio 3",
+            "total_factura": factura.total()
+        }
+    ]</pre>
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+
+      {% if resultado is defined %}
+      <div class="result-grid">
+        <div class="result-card">
+          <div class="result-body">
+
+            {% if resultado is mapping %}
+              
+              {% for clave, valor in resultado.items() %}
+                <p><strong>{{ clave }}:</strong> {{ valor }}</p>
+              {% endfor %}
+
+            {% elif resultado is iterable and resultado is not string %}
+          
+              {% for item in resultado %}
+                <div style="margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0;">
+                  {% if item is mapping %}
+                    {% for clave, valor in item.items() %}
+                      <p><strong>{{ clave }}:</strong> {{ valor }}</p>
+                    {% endfor %}
+                  {% else %}
+                    <p>{{ item }}</p>
+                  {% endif %}
+                </div>
+              {% endfor %}
+
+            {% else %}
+              
+              <p>{{ resultado }}</p>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <div class="block-nav">
+      <a href="/blocks/block_21" class="back-link">← Volver al Bloque 21</a>
+      <span></span>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

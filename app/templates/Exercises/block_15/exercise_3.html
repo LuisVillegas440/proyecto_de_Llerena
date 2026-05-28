@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_15" class="back-link">← Bloque 15</a>
+      <div class="block-tag">Bloque 15 · Ejercicio 3</div>
+      <h1>reduce() — multiplicar</h1>
+      <p class="block-desc">Reduce una lista a un único valor.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Usa reduce() para multiplicar todos los elementos de [1,2,3,4].</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_15.py</span>
+        </div>
+        <pre class="code-body">from functools import reduce
+numbers = [1, 2, 3, 4]
+result  = reduce(lambda x, y: x * y, numbers)
+# 1*2=2 → 2*3=6 → 6*4=24
+return {"numbers": numbers, "multiplication_result": result}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_15/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_15" class="block-nav-next">Volver al Bloque 15 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

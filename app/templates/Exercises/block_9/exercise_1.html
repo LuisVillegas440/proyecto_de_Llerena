@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_9" class="back-link">← Bloque 09</a>
+      <div class="block-tag">Bloque 09 · Ejercicio 1</div>
+      <h1>Tuplas inmutables</h1>
+      <p class="block-desc">Intenta modificar una tupla y captura el error.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Crea una tupla con 4 elementos. Intenta modificar el primero y observa el error.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_9.py</span>
+        </div>
+        <pre class="code-body">numbers = (10, 20, 30, 40)
+try:
+    numbers[0] = 100  # TypeError: tupla es inmutable
+except TypeError as error:
+    return {"original": list(numbers), "error": str(error)}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>original:</strong> {{resultado.original}}</p><p><strong>error:</strong> {{resultado.error}}</p><p>{{resultado.message}}</p></div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_9" class="back-link">← Bloque 09</a>
+      <a href="/Exercises/block_9/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

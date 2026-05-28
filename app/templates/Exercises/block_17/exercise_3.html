@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_17" class="back-link">← Bloque 17</a>
+      <div class="block-tag">Bloque 17 · Ejercicio 3</div>
+      <h1>MRO — orden de resolución</h1>
+      <p class="block-desc">Entiende cómo Python resuelve la herencia múltiple.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>¿Qué imprime C().method() si C(A,B) y ambas tienen method()?</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_17.py</span>
+        </div>
+        <pre class="code-body">class A:
+    def method(self): return "Class A"
+
+class B:
+    def method(self): return "Class B"
+
+class C(A, B):  # hereda de A primero
+    pass
+
+result = C().method()  # "Class A"
+# MRO: C → A → B  (izquierda a derecha)</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>mro_result:</strong> {{resultado.mro_result}}</p>{% for e in resultado.explanation %}<p>{{e}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_17/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_17" class="block-nav-next">Volver al Bloque 17 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

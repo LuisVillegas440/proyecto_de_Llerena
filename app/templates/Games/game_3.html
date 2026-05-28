@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_3" class="back-link" style="color:#a78bfa;">← Volver al Bloque 03</a>
+      <div class="block-tag" style="background:#7c3aed;color:#fff;">🎮 Mini Juego</div>
+      <h1 style="color:#fff;">Calcula el <span style="color:#a78bfa;">Resultado</span></h1>
+      <p class="block-desc" style="color:#c4b5fd;">Evalúa expresiones con operadores Python antes de que se acabe el tiempo. ¡5 segundos por pregunta!</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <div id="game-container" style="max-width:640px;margin:0 auto;">
+      <div id="screen-start">
+        <div class="concept-card teal" style="text-align:center;padding:2.5rem;">
+          <div style="font-size:3rem;margin-bottom:1rem;">⚡</div>
+          <h2>Calcula el Resultado</h2>
+          <p style="margin-bottom:1.5rem;color:#555;">Verás una expresión Python y 4 opciones. Elige el resultado correcto. 10 rondas.</p>
+          <button onclick="startGame()" style="background:#7c3aed;color:#fff;border:none;padding:0.9rem 2.5rem;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;">¡Comenzar! 🚀</button>
+        </div>
+      </div>
+      <div id="screen-game" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <div style="font-weight:700;color:#7c3aed;">Ronda <span id="round-num">1</span>/10</div>
+          <div id="score-display" style="background:#7c3aed;color:#fff;padding:0.4rem 1rem;border-radius:20px;font-weight:700;">⭐ 0</div>
+          <div style="font-weight:700;color:#dc2626;">⏱ <span id="timer">0.0</span>s</div>
+        </div>
+        <div style="background:#1e293b;border-radius:12px;padding:2rem;margin-bottom:1rem;text-align:center;">
+          <div style="color:#94a3b8;font-size:0.85rem;margin-bottom:0.5rem;">¿Cuál es el resultado?</div>
+          <div id="expr-display" style="font-family:monospace;font-size:1.8rem;font-weight:700;color:#e2e8f0;"></div>
+        </div>
+        <div id="feedback" style="min-height:1.8rem;text-align:center;font-weight:700;margin-bottom:1rem;"></div>
+        <div id="options-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;"></div>
+      </div>
+      <div id="screen-end" style="display:none;">
+        <div class="concept-card teal" style="text-align:center;padding:2.5rem;">
+          <div id="end-emoji" style="font-size:3.5rem;margin-bottom:1rem;"></div>
+          <h2 id="end-title"></h2>
+          <div style="color:#555;margin-bottom:0.5rem;">Puntaje: <strong id="end-score"></strong>/10</div>
+          <div style="color:#777;margin-bottom:1.5rem;">Tiempo: <strong id="end-time"></strong>s</div>
+          <div id="end-message" style="background:#f1f5f9;border-radius:10px;padding:1rem;margin-bottom:1.5rem;color:#334155;font-size:0.95rem;line-height:1.6;"></div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <button onclick="startGame()" style="background:#7c3aed;color:#fff;border:none;padding:0.8rem 2rem;border-radius:10px;font-weight:700;cursor:pointer;">🔄 Jugar de nuevo</button>
+            <a href="/blocks/block_3" style="background:#f1f5f9;color:#334155;text-decoration:none;padding:0.8rem 2rem;border-radius:10px;font-weight:700;">📖 Volver al bloque</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const qs=[
+  {expr:'10 + 3 * 2',correct:'16',opts:['16','26','11','13']},
+  {expr:'10 % 3',correct:'1',opts:['1','3','0','2']},
+  {expr:'2 ** 4',correct:'16',opts:['16','8','6','14']},
+  {expr:'15 // 4',correct:'3',opts:['3','3.75','4','2']},
+  {expr:'7 == 7.0',correct:'True',opts:['True','False','None','Error']},
+  {expr:'[1,2,3] == [1,2,3]',correct:'True',opts:['True','False','None','Error']},
+  {expr:'5 != 5',correct:'False',opts:['False','True','None','0']},
+  {expr:'(2 + 3) * 4',correct:'20',opts:['20','14','24','10']},
+  {expr:'10 / 4',correct:'2.5',opts:['2.5','2','3','2.0']},
+  {expr:'3 ** 2 + 1',correct:'10',opts:['10','7','18','9']},
+  {expr:'20 % 6',correct:'2',opts:['2','3','4','6']},
+  {expr:'True + True',correct:'2',opts:['2','True','1','Error']},
+];
+let current=0,score=0,answered=false,timerInterval,startTime,shuffled=[];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5).slice(0,10);}
+function startGame(){
+  shuffled=shuffle(qs);current=0;score=0;answered=false;
+  document.getElementById('screen-start').style.display='none';
+  document.getElementById('screen-end').style.display='none';
+  document.getElementById('screen-game').style.display='block';
+  startTime=Date.now();clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{document.getElementById('timer').textContent=((Date.now()-startTime)/1000).toFixed(1);},100);
+  loadQ();
+}
+function loadQ(){
+  answered=false;const q=shuffled[current];
+  document.getElementById('round-num').textContent=current+1;
+  document.getElementById('score-display').textContent='⭐ '+score;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('expr-display').textContent=q.expr;
+  const opts=[...q.opts].sort(()=>Math.random()-.5);
+  document.getElementById('options-grid').innerHTML=opts.map(o=>`<button onclick="answer('${o}')" style="padding:1rem;background:#f1f5f9;border:2px solid #e5e7eb;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;font-family:monospace;transition:all 0.2s;" onmouseover="this.style.background='#e0e7ff'" onmouseout="this.style.background='#f1f5f9'">${o}</button>`).join('');
+}
+function answer(choice){
+  if(answered)return;answered=true;
+  const q=shuffled[current];const correct=choice===q.correct;
+  const fb=document.getElementById('feedback');
+  if(correct){score++;fb.textContent='✅ ¡Correcto!';fb.style.color='#059669';}
+  else{fb.textContent='❌ Era '+q.correct;fb.style.color='#dc2626';}
+  document.getElementById('score-display').textContent='⭐ '+score;
+  document.querySelectorAll('#options-grid button').forEach(b=>{b.disabled=true;if(b.textContent===q.correct)b.style.background='#d1fae5';});
+  setTimeout(()=>{current++;if(current<10)loadQ();else endGame();},900);
+}
+function endGame(){
+  clearInterval(timerInterval);const el=((Date.now()-startTime)/1000).toFixed(1);
+  document.getElementById('screen-game').style.display='none';
+  document.getElementById('screen-end').style.display='block';
+  document.getElementById('end-score').textContent=score;
+  document.getElementById('end-time').textContent=el;
+  let e,t,m;
+  if(score===10){e='🏆';t='¡Calculadora humana!';m='Dominas la precedencia de operadores. Recuerda: ** > * / % // > + -';}
+  else if(score>=7){e='😎';t='¡Muy bien!';m='Los más comunes: % es el resto (no porcentaje), // es división entera, ** es potencia.';}
+  else{e='💪';t='¡Practica más!';m='Tip: evalúa primero los paréntesis, luego **, luego *, /, //, %, y por último + y -.';}
+  document.getElementById('end-emoji').textContent=e;
+  document.getElementById('end-title').textContent=t;
+  document.getElementById('end-message').textContent=m;
+}
+</script>
+{% endblock %}

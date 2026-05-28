@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_18" class="back-link">← Volver al Bloque 20</a>
+      <div class="block-tag">Bloque 20 · Ejercicio 6</div>
+      <h1>Clases Abstractas con <span class="accent">Figuras</span></h1>
+      <p class="block-desc">ABC obliga a todas las subclases a implementar <code>area()</code> y <code>perimeter()</code> — un contrato obligatorio.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span>
+        <p>Crea <strong>Figura</strong> como clase abstracta (ABC) con métodos abstractos <code>area()</code> y <code>perimeter()</code>. Implementa <strong>Rectangle</strong>, <strong>Circle</strong> y <strong>Triangle</strong>.</p>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">📐</div>
+          <h3>ABC — Clase Abstracta</h3>
+          <p>No se puede instanciar directamente. Define un <strong>contrato</strong> que todas las subclases deben cumplir. Si una subclase no implementa los métodos abstractos, también será abstracta.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">📋</div>
+          <h3>@abstractmethod</h3>
+          <p>Marca un método como obligatorio. <code>Figura()</code> lanza <code>TypeError</code> si se intenta instanciar. <code>Rectangle</code>, <code>Circle</code> y <code>Triangle</code> SÍ se pueden instanciar porque implementan ambos métodos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Código</div>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block18_exercise_extra.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">from</span> abc <span class="kw">import</span> ABC, abstractmethod
+
+<span class="kw">class</span> <span class="cn">Figura</span>(ABC):           <span class="cm"># no instanciable</span>
+    @abstractmethod
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="self">self</span>): <span class="kw">pass</span>       <span class="cm"># obligatorio</span>
+    @abstractmethod
+    <span class="kw">def</span> <span class="fn">perimeter</span>(<span class="self">self</span>): <span class="kw">pass</span>  <span class="cm"># obligatorio</span>
+
+<span class="kw">class</span> <span class="cn">Rectangle</span>(<span class="cn">Figura</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, w, h): <span class="self">self</span>.width=w; <span class="self">self</span>.height=h
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="self">self</span>):      <span class="kw">return</span> <span class="self">self</span>.width * <span class="self">self</span>.height
+    <span class="kw">def</span> <span class="fn">perimeter</span>(<span class="self">self</span>): <span class="kw">return</span> <span class="num">2</span> * (<span class="self">self</span>.width + <span class="self">self</span>.height)
+
+<span class="kw">class</span> <span class="cn">Circle</span>(<span class="cn">Figura</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, r): <span class="self">self</span>.radius = r
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="self">self</span>):      <span class="kw">return</span> <span class="num">3.14159</span> * <span class="self">self</span>.radius ** <span class="num">2</span>
+    <span class="kw">def</span> <span class="fn">perimeter</span>(<span class="self">self</span>): <span class="kw">return</span> <span class="num">2</span> * <span class="num">3.14159</span> * <span class="self">self</span>.radius
+
+shapes = [<span class="cn">Rectangle</span>(<span class="num">5</span>,<span class="num">3</span>), <span class="cn">Circle</span>(<span class="num">4</span>), <span class="cn">Triangle</span>(<span class="num">6</span>,<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>,<span class="num">7</span>)]
+<span class="kw">for</span> s <span class="kw">in</span> shapes:
+    <span class="fn">print</span>(s.<span class="fn">show</span>())</pre>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>{{ resultado.concept }}</h2>
+      <div class="result-grid">
+        {% for shape in resultado.shapes %}
+        <div class="result-card" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="result-num">
+              {% if shape.shape == 'Rectangle' %}🟦
+              {% elif shape.shape == 'Circle' %}🔵
+              {% else %}🔺{% endif %}
+            </span>
+            <h3>{{ shape.shape }}</h3>
+          </div>
+          <p style="margin-left:3rem;">Área: <strong>{{ shape.area }}</strong></p>
+          <p style="margin-left:3rem;">Perímetro: <strong>{{ shape.perimeter }}</strong></p>
+        </div>
+        {% endfor %}
+      </div>
+      <div style="margin-top:1.5rem;">
+        {% for exp in resultado.explanation %}
+        <div class="idea-box" style="margin-bottom:0.75rem;"><p>{{ exp }}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_18/exercise_5" class="back-link">← Ejercicio 5</a>
+      <a href="/blocks/block_18" class="block-nav-next">Volver al Bloque →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_5" class="back-link">← Bloque 05</a>
+      <div class="block-tag">Bloque 05 · Ejercicio 2</div>
+      <h1>Calificación letra</h1>
+      <p class="block-desc">Asigna letra según nota numérica.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Asigna calificación letra (A, B, C, D) según nota numérica.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_5.py</span>
+        </div>
+        <pre class="code-body">grade = 85.0
+if   grade >= 90: letter = "A"
+elif grade >= 80: letter = "B"
+elif grade >= 70: letter = "C"
+else:             letter = "D"
+return {"grade": grade, "letter": letter}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_5/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_5/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_2" class="back-link" style="color:#a78bfa;">← Volver al Bloque 02</a>
+      <div class="block-tag" style="background:#7c3aed;color:#fff;">🎮 Mini Juego</div>
+      <h1 style="color:#fff;">Adivina el <span style="color:#a78bfa;">Tipo</span></h1>
+      <p class="block-desc" style="color:#c4b5fd;">Identifica el tipo de dato Python de cada valor. 10 rondas contra el reloj.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <div id="game-container" style="max-width:640px;margin:0 auto;">
+      <div id="screen-start">
+        <div class="concept-card teal" style="text-align:center;padding:2.5rem;">
+          <div style="font-size:3rem;margin-bottom:1rem;">🔍</div>
+          <h2>Adivina el Tipo</h2>
+          <p style="margin-bottom:1.5rem;color:#555;">Verás un valor en Python y deberás elegir su tipo: int, float, str, bool, list, tuple, dict, set o None.</p>
+          <button onclick="startGame()" style="background:#7c3aed;color:#fff;border:none;padding:0.9rem 2.5rem;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;">¡Comenzar! 🚀</button>
+        </div>
+      </div>
+      <div id="screen-game" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <div style="font-weight:700;color:#7c3aed;">Ronda <span id="round-num">1</span>/10</div>
+          <div id="score-display" style="background:#7c3aed;color:#fff;padding:0.4rem 1rem;border-radius:20px;font-weight:700;">⭐ 0</div>
+          <div style="font-weight:700;color:#dc2626;">⏱ <span id="timer">0.0</span>s</div>
+        </div>
+        <div style="background:#1e293b;border-radius:12px;padding:2rem;margin-bottom:1rem;text-align:center;">
+          <div style="color:#94a3b8;font-size:0.85rem;margin-bottom:0.5rem;">¿Cuál es el tipo de este valor?</div>
+          <div id="value-display" style="font-family:monospace;font-size:2rem;font-weight:700;color:#e2e8f0;"></div>
+        </div>
+        <div id="feedback" style="min-height:1.8rem;text-align:center;font-weight:700;margin-bottom:1rem;"></div>
+        <div id="options-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;"></div>
+      </div>
+      <div id="screen-end" style="display:none;">
+        <div class="concept-card teal" style="text-align:center;padding:2.5rem;">
+          <div id="end-emoji" style="font-size:3.5rem;margin-bottom:1rem;"></div>
+          <h2 id="end-title"></h2>
+          <div style="color:#555;margin-bottom:0.5rem;">Puntaje: <strong id="end-score"></strong>/10</div>
+          <div style="color:#777;margin-bottom:1.5rem;">Tiempo: <strong id="end-time"></strong>s</div>
+          <div id="end-message" style="background:#f1f5f9;border-radius:10px;padding:1rem;margin-bottom:1.5rem;color:#334155;font-size:0.95rem;line-height:1.6;"></div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <button onclick="startGame()" style="background:#7c3aed;color:#fff;border:none;padding:0.8rem 2rem;border-radius:10px;font-weight:700;cursor:pointer;">🔄 Jugar de nuevo</button>
+            <a href="/blocks/block_2" style="background:#f1f5f9;color:#334155;text-decoration:none;padding:0.8rem 2rem;border-radius:10px;font-weight:700;">📖 Volver al bloque</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const qs=[
+  {val:'42',correct:'int'},
+  {val:'3.1416',correct:'float'},
+  {val:'"Hola Python"',correct:'str'},
+  {val:'True',correct:'bool'},
+  {val:'[1, 2, 3]',correct:'list'},
+  {val:'(10, 20, 30)',correct:'tuple'},
+  {val:'{"nombre": "Ana"}',correct:'dict'},
+  {val:'{1, 2, 3, 4}',correct:'set'},
+  {val:'None',correct:'None'},
+  {val:'0.0',correct:'float'},
+  {val:'"100"',correct:'str'},
+  {val:'False',correct:'bool'},
+  {val:'[]',correct:'list'},
+  {val:'()',correct:'tuple'},
+  {val:'{}',correct:'dict'},
+];
+const allTypes=['int','float','str','bool','list','tuple','dict','set','None'];
+let current=0,score=0,answered=false,timerInterval,startTime,shuffled=[];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5).slice(0,10);}
+function getOpts(correct){
+  const wrong=allTypes.filter(t=>t!==correct).sort(()=>Math.random()-.5).slice(0,5);
+  return [...wrong,correct].sort(()=>Math.random()-.5);
+}
+function startGame(){
+  shuffled=shuffle(qs);current=0;score=0;answered=false;
+  document.getElementById('screen-start').style.display='none';
+  document.getElementById('screen-end').style.display='none';
+  document.getElementById('screen-game').style.display='block';
+  startTime=Date.now();clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{document.getElementById('timer').textContent=((Date.now()-startTime)/1000).toFixed(1);},100);
+  loadQ();
+}
+function loadQ(){
+  answered=false;const q=shuffled[current];
+  document.getElementById('round-num').textContent=current+1;
+  document.getElementById('score-display').textContent='⭐ '+score;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('value-display').textContent=q.val;
+  const opts=getOpts(q.correct);
+  document.getElementById('options-grid').innerHTML=opts.map(o=>`<button onclick="answer('${o}')" style="padding:0.7rem;background:#f1f5f9;border:2px solid #e5e7eb;border-radius:8px;font-size:0.95rem;font-weight:700;cursor:pointer;font-family:monospace;transition:all 0.2s;" onmouseover="this.style.background='#e0e7ff'" onmouseout="this.style.background='#f1f5f9'">${o}</button>`).join('');
+}
+function answer(choice){
+  if(answered)return;answered=true;
+  const q=shuffled[current];const correct=choice===q.correct;
+  const fb=document.getElementById('feedback');
+  if(correct){score++;fb.textContent='✅ ¡Correcto! Es '+q.correct;fb.style.color='#059669';}
+  else{fb.textContent='❌ Era '+q.correct;fb.style.color='#dc2626';}
+  document.getElementById('score-display').textContent='⭐ '+score;
+  document.querySelectorAll('#options-grid button').forEach(b=>{b.disabled=true;if(b.textContent===q.correct)b.style.background='#d1fae5';});
+  setTimeout(()=>{current++;if(current<10)loadQ();else endGame();},900);
+}
+function endGame(){
+  clearInterval(timerInterval);const el=((Date.now()-startTime)/1000).toFixed(1);
+  document.getElementById('screen-game').style.display='none';
+  document.getElementById('screen-end').style.display='block';
+  document.getElementById('end-score').textContent=score;
+  document.getElementById('end-time').textContent=el;
+  let e,t,m;
+  if(score===10){e='🏆';t='¡Maestro de tipos!';m='Perfecto. Recuerda: str siempre lleva comillas, int no tiene punto decimal, float sí, bool solo es True/False.';}
+  else if(score>=7){e='😎';t='¡Muy bien!';m='Buen ojo. Los más confusos: "100" es str (tiene comillas), 0.0 es float (tiene punto), {} vacío es dict.';}
+  else{e='💪';t='¡Practica más!';m='Tip rápido: comillas→str, punto decimal→float, []→list, ()→tuple, {}→dict o set, True/False→bool.';}
+  document.getElementById('end-emoji').textContent=e;
+  document.getElementById('end-title').textContent=t;
+  document.getElementById('end-message').textContent=m;
+}
+</script>
+{% endblock %}

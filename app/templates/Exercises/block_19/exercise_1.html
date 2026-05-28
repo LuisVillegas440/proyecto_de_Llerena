@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_19" class="back-link">← Bloque 18-POO</a>
+      <div class="block-tag">Bloque 18-POO · Ejercicio 1</div>
+      <h1>Clase abstracta Figura</h1>
+      <p class="block-desc">Implementa area() desde una clase abstracta.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Crea clase Triangulo que implemente area() de una clase abstracta Figura.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_19.py</span>
+        </div>
+        <pre class="code-body">from abc import ABC, abstractmethod
+
+class Figura(ABC):
+    @abstractmethod
+    def area(self): pass
+    @abstractmethod
+    def perimeter(self): pass
+
+class Triangulo(Figura):
+    def __init__(self,base,height,a,b,c):
+        self.base=base; self.height=height
+        self.a=a; self.b=b; self.c=c
+    def area(self):      return 0.5*self.base*self.height
+    def perimeter(self): return self.a+self.b+self.c
+
+t = Triangulo(6,4,5,6,7)
+# area=12, perimeter=18</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>concept:</strong> {{resultado.concept}}</p>{% for s in resultado.shapes %}<p><strong>{{s.shape}}:</strong> area={{s.area}}, perimeter={{s.perimeter}}</p>{% endfor %}{% for e in resultado.explanation %}<p>{{e}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_19" class="back-link">← Bloque 19</a>
+      <a href="/Exercises/block_19/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

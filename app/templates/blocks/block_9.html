@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 09</div>
+      <h1>Tuplas</h1>
+      <p class="block-desc">
+        Aprende a usar tuplas: colecciones inmutables ideales para almacenar datos fijos.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué son las tuplas?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">📦</div>
+          <h3>Datos inmutables</h3>
+          <p>
+            Una tupla es similar a una lista, pero no puede modificarse después de crearse.
+            Se define usando paréntesis <code>()</code>.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">📍</div>
+          <h3>Uso común</h3>
+          <p>
+            Las tuplas son ideales para coordenadas, colores RGB o configuraciones
+            que no deben cambiar durante la ejecución del programa.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Tuplas en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">tuplas.py</span>
+        </div>
+
+        <pre class="code-body">coordenadas = (<span class='num'>10.5</span>, <span class='num'>-75.3</span>)
+colores_rgb = (<span class='num'>255</span>, <span class='num'>128</span>, <span class='num'>0</span>)
+
+<span class='cm'># Desempaquetado</span>
+lat, lng = coordenadas
+
+<span class='fn'>print</span>(lat)  <span class='cm'># 10.5</span>
+
+<span class='cm'># Las tuplas no se pueden modificar</span>
+<span class='cm'># coordenadas[0] = 5  ← Error!</span></pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>Las tuplas son más seguras cuando los datos no deben cambiar</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>El desempaquetado permite guardar cada valor de la tupla en variables separadas</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>Las tuplas también pueden recorrerse usando ciclos <code>for</code></p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_9/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Crear tuplas</h3>
+          <p>Declara diferentes tuplas y muestra sus elementos en pantalla.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_9/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Acceso por índice</h3>
+          <p>Accede a posiciones específicas dentro de una tupla usando índices.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_9/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Desempaquetado</h3>
+          <p>Extrae los valores de una tupla y guárdalos en variables separadas.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_9" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Tuplas: ¿mutable o inmutable?</h3>
+            <p>¿La operación sobre la tupla es válida o lanza TypeError?</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_8" class="back-link">← Bloque 08</a>
+      <a href="/blocks/block_10" class="block-nav-next">Bloque 10 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

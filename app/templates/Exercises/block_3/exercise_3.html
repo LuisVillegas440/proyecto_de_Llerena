@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_3" class="back-link">← Bloque 03</a>
+      <div class="block-tag">Bloque 03 · Ejercicio 3</div>
+      <h1>Precedencia de operadores</h1>
+      <p class="block-desc">Evalúa la expresión paso a paso.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Evalúa: x = 2 + 1 * 2 % 2 + (2**1)//2 y explica el orden de evaluación.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_3.py</span>
+        </div>
+        <pre class="code-body">result = 2 + 1 * 2 % 2 + (2 ** 1) // 2
+# 1. 2**1 = 2   → potencia primero
+# 2. 1*2  = 2   → multiplicación
+# 3. 2%2  = 0   → módulo
+# 4. 2//2 = 1   → división entera
+# 5. 2+0+1 = 3  → sumas finales
+explanation = ["1. 2**1=2","2. 1*2=2","3. 2%2=0","4. 2//2=1","5. 2+0+1=3"]
+return {"result": result, "evaluation_order": explanation}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>Result:</strong> {{resultado.result}}</p>{% for step in resultado.evaluation_order %}<p>{{ step }}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_3/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_3" class="block-nav-next">Volver al Bloque 03 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

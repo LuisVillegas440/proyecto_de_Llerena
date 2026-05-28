@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_13" class="back-link">← Bloque 13</a>
+      <div class="block-tag">Bloque 13 · Ejercicio 2</div>
+      <h1>Validar número positivo</h1>
+      <p class="block-desc">Decorador que valida el argumento antes de ejecutar.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Decorador que verifique que el argumento sea positivo antes de calcular su cuadrado.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_13.py</span>
+        </div>
+        <pre class="code-body">def positive_decorator(func):
+    def wrapper(number):
+        if number <= 0:
+            return None   # rechaza negativos
+        return func(number)
+    return wrapper
+
+@positive_decorator
+def square(n):
+    return n ** 2
+
+square(4)   # 16
+square(-1)  # None</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_13/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_13/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

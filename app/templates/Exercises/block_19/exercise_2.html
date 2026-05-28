@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_19" class="back-link">← Bloque 18-POO</a>
+      <div class="block-tag">Bloque 18-POO · Ejercicio 2</div>
+      <h1>@property en Producto</h1>
+      <p class="block-desc">Valida precio con getter y setter.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Agrega @property con setter a Producto para validar precio >= 0.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_19.py</span>
+        </div>
+        <pre class="code-body">class Producto:
+    def __init__(self, nombre):
+        self.__precio = 0
+
+    @property
+    def precio(self):
+        return self.__precio
+
+    @precio.setter
+    def precio(self, valor):
+        if valor < 0:
+            raise ValueError("Price cannot be negative")
+        self.__precio = valor
+
+p = Producto("Laptop")
+p.precio = 900    # OK
+p.precio = -10    # ValueError</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_19/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_19/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

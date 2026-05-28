@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_1" class="back-link">← Bloque 01</a>
+      <div class="block-tag">Bloque 01 · Ejercicio 2</div>
+      <h1>Validación de precio</h1>
+      <p class="block-desc">Lanza ValueError si el precio es negativo.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Agrega validación para que el precio no sea negativo.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_1.py</span>
+        </div>
+        <pre class="code-body">class Product:
+    def __init__(self, code, name, price):
+        if price < 0:
+            raise ValueError("Price cannot be negative")
+        self.price = price
+
+try:
+    p = Product("P003","Keyboard",-50)
+except ValueError as error:
+    return {"message":"Validation OK","error":str(error)}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_1/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_1/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

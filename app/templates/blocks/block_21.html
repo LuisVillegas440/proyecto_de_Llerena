@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-page">
+
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 21</div>
+      <!-- TODO: cambia el título y la descripción -->
+      <h1>Componente Practico <span class="accent"></span>]</h1>
+      <p class="block-desc">
+        [TODO: Descripción breve del tema que vieron en clase hoy.]
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <!-- TODO: escribe el concepto principal del ejercicio -->
+      <h2>[TODO: ¿Qué es?]</h2>
+      <p>[TODO: Explica en 1-2 oraciones el concepto central del ejercicio de hoy.]</p>
+
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🔑</div>
+          <!-- TODO: rellena esta tarjeta -->
+          <h3>[Concepto 1]</h3>
+          <p>[TODO: descripción breve]</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">⚙️</div>
+          <!-- TODO: rellena esta tarjeta -->
+          <h3>[Concepto 2]</h3>
+          <p>[TODO: descripción breve]</p>
+        </div>
+      </div>
+
+      <div class="idea-box">
+        <span class="idea-label">Idea central</span>
+        <!-- TODO: una frase que resuma el ejercicio -->
+        <p>[TODO: idea clave del ejercicio en una línea]</p>
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Código del ejercicio</div>
+      <!-- TODO: pon el nombre real del tema -->
+      <h2>[TODO: título del ejercicio]</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_21.py</span>
+        </div>
+        <!-- TODO: pega aquí el código del ejercicio con el resaltado de siempre -->
+        <pre class="code-body"><span class="cm"># TODO: pega el código del ejercicio aquí</span>
+<span class="cm"># Usa los spans .kw .cn .fn .self .str .num .cm</span>
+<span class="cm"># igual que en los demás bloques del proyecto</span>
+
+<span class="kw">class</span> <span class="cn">MiClase</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, atributo):
+        <span class="self">self</span>.atributo = atributo</pre>
+      </div>
+
+      <div class="code-notes">
+        <!-- TODO: agrega las notas relevantes del ejercicio -->
+        <div class="note"><span class="note-dot teal"></span><p>[TODO: nota 1 del ejercicio]</p></div>
+        <div class="note"><span class="note-dot blue"></span><p>[TODO: nota 2 del ejercicio]</p></div>
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="section-label">💡 Puntos clave</div>
+      <h2>Lo que debes recordar</h2>
+      <div class="why-grid">
+        <!-- TODO: rellena con los puntos clave del ejercicio -->
+        <div class="why-card"><span class="why-num">01</span><h3>[TODO]</h3><p>[TODO: punto 1]</p></div>
+        <div class="why-card"><span class="why-num">02</span><h3>[TODO]</h3><p>[TODO: punto 2]</p></div>
+        <div class="why-card"><span class="why-num">03</span><h3>[TODO]</h3><p>[TODO: punto 3]</p></div>
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicio de clase</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_21/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <!-- TODO: pon el título y descripción del ejercicio de clase -->
+          <h3>[TODO: Título del ejercicio]</h3>
+          <p>[TODO: enunciado breve del ejercicio que dieron en clase]</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="block-nav">
+      <a href="/blocks/block_20" class="back-link">← Bloque 20</a>
+      <!-- Cuando agregues más bloques, actualiza este enlace -->
+      <span></span>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

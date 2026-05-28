@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_8" class="back-link" style="color:#a78bfa;">← Volver al Bloque 08</a>
+      <div class="block-tag" style="background:#7c3aed;color:#fff;">🎮 Mini Juego</div>
+      <h1 style="color:#fff;">Operaciones con Listas</h1>
+      <p class="block-desc" style="color:#c4b5fd;">¿Qué valor tiene la lista después de aplicar las operaciones?</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <div id="game-container" style="max-width:640px;margin:0 auto;">
+      <div id="screen-start">
+        <div class="concept-card teal" style="text-align:center;padding:2.5rem;">
+          <div style="font-size:3rem;margin-bottom:1rem;">📋</div>
+          <h2>Operaciones con Listas</h2>
+          <p style="margin-bottom:1.5rem;color:#555;">¿Qué valor tiene la lista después de aplicar las operaciones? 10 rondas.</p>
+          <button onclick="startGame()" style="background:#7c3aed;color:#fff;border:none;padding:0.9rem 2.5rem;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer;">¡Comenzar! 🚀</button>
+        </div>
+      </div>
+      <div id="screen-game" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <div style="font-weight:700;color:#7c3aed;">Ronda <span id="round-num">1</span>/10</div>
+          <div id="score-display" style="background:#7c3aed;color:#fff;padding:0.4rem 1rem;border-radius:20px;font-weight:700;">⭐ 0</div>
+          <div style="font-weight:700;color:#dc2626;">⏱ <span id="timer">0.0</span>s</div>
+        </div>
+        <div style="background:#f8f9ff;border:2px solid #e5e7eb;border-radius:14px;padding:1.5rem;margin-bottom:1rem;min-height:110px;display:flex;align-items:center;justify-content:center;text-align:center;" id="question-card">
+          <div id="question-text" style="font-size:1rem;font-weight:600;color:#1e293b;line-height:1.7;font-family:monospace;white-space:pre-line;"></div>
+        </div>
+        <div id="feedback" style="min-height:1.8rem;text-align:center;font-weight:700;margin-bottom:1rem;"></div>
+        <div id="options-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;"></div>
+      </div>
+      <div id="screen-end" style="display:none;">
+        <div class="concept-card teal" style="text-align:center;padding:2.5rem;">
+          <div id="end-emoji" style="font-size:3.5rem;margin-bottom:1rem;"></div>
+          <h2 id="end-title"></h2>
+          <div style="color:#555;margin-bottom:0.5rem;">Puntaje: <strong id="end-score"></strong>/10</div>
+          <div style="color:#777;margin-bottom:1.5rem;">Tiempo: <strong id="end-time"></strong>s</div>
+          <div id="end-message" style="background:#f1f5f9;border-radius:10px;padding:1rem;margin-bottom:1.5rem;color:#334155;font-size:0.95rem;line-height:1.6;"></div>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <button onclick="startGame()" style="background:#7c3aed;color:#fff;border:none;padding:0.8rem 2rem;border-radius:10px;font-weight:700;cursor:pointer;">🔄 Jugar de nuevo</button>
+            <a href="/blocks/block_8" style="background:#f1f5f9;color:#334155;text-decoration:none;padding:0.8rem 2rem;border-radius:10px;font-weight:700;">📖 Volver al bloque</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const qs=[
+  {q:"lst = [3, 1, 4, 1, 5]\nlst.sort()\n→ lst[0]:",correct:"1",opts:["1","3","4","5"]},
+  {q:"lst = [1, 2, 3]\nlst.append(4)\n→ len(lst):",correct:"4",opts:["4","3","5","2"]},
+  {q:"lst = [10, 20, 30]\n→ max(lst):",correct:"30",opts:["30","10","20","60"]},
+  {q:"lst = [5, 3, 8, 1]\n→ min(lst):",correct:"1",opts:["1","5","3","8"]},
+  {q:"lst = [1, 2, 3]\nref = lst\nref.append(4)\n→ len(lst):",correct:"4",opts:["4","3","2","1"]},
+  {q:"lst = [1, 2, 3]\ncopy = lst.copy()\ncopy.append(4)\n→ len(lst):",correct:"3",opts:["3","4","2","1"]},
+  {q:"lst = [5, 3, 8, 1, 9]\n→ sum(lst):",correct:"26",opts:["26","25","27","9"]},
+  {q:"lst = [10, 20, 30]\nlst.reverse()\n→ lst[0]:",correct:"30",opts:["30","10","20","Error"]},
+  {q:"lst = [1, 2, 3, 2, 1]\n→ lst.count(2):",correct:"2",opts:["2","1","3","0"]},
+  {q:"lst = []\nlst.append(1)\nlst.append(2)\nlst.pop()\n→ lst:",correct:"[1]",opts:["[1]","[1, 2]","[]","[2]"]}
+];
+let current=0,score=0,answered=false,timerInterval,startTime,shuffled=[];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5).slice(0,10);}
+function startGame(){
+  shuffled=shuffle(qs);current=0;score=0;answered=false;
+  document.getElementById('screen-start').style.display='none';
+  document.getElementById('screen-end').style.display='none';
+  document.getElementById('screen-game').style.display='block';
+  startTime=Date.now();clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{document.getElementById('timer').textContent=((Date.now()-startTime)/1000).toFixed(1);},100);
+  loadQ();
+}
+function loadQ(){
+  answered=false;const q=shuffled[current];
+  document.getElementById('round-num').textContent=current+1;
+  document.getElementById('score-display').textContent='⭐ '+score;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('question-text').textContent=q.q;
+  const opts=[...q.opts].sort(()=>Math.random()-.5);
+  document.getElementById('options-grid').innerHTML=opts.map(o=>'<button onclick="answer(this)" data-val="'+o.replace(/"/g,"&quot;")+'" style="padding:0.9rem;background:#f1f5f9;border:2px solid #e5e7eb;border-radius:10px;font-size:0.9rem;font-weight:600;cursor:pointer;font-family:monospace;transition:all 0.2s;" onmouseover="this.style.background=\'#e0e7ff\'" onmouseout="if(!this.disabled)this.style.background=\'#f1f5f9\'">'+o+'</button>').join('');
+}
+function answer(btn){
+  if(answered)return;answered=true;
+  const q=shuffled[current];const choice=btn.dataset.val;const correct=choice===q.correct;
+  const fb=document.getElementById('feedback');
+  if(correct){score++;fb.textContent='✅ ¡Correcto!';fb.style.color='#059669';}
+  else{fb.textContent='❌ Era: '+q.correct;fb.style.color='#dc2626';}
+  document.getElementById('score-display').textContent='⭐ '+score;
+  document.querySelectorAll('#options-grid button').forEach(b=>{b.disabled=true;if(b.dataset.val===q.correct)b.style.background='#d1fae5';});
+  setTimeout(()=>{current++;if(current<10)loadQ();else endGame();},900);
+}
+function endGame(){
+  clearInterval(timerInterval);const el=((Date.now()-startTime)/1000).toFixed(1);
+  document.getElementById('screen-game').style.display='none';
+  document.getElementById('screen-end').style.display='block';
+  document.getElementById('end-score').textContent=score;document.getElementById('end-time').textContent=el;
+  let e,t,m;
+  if(score===10){e='🏆';t='¡Perfecto!';m='¡Maestro de listas! Dominas append, sort, copy, reverse y las funciones sum/min/max.';}
+  else if(score>=7){e='😎';t='¡Muy bien!';m='Buen manejo. Recuerda: ref = lst comparte la misma lista; .copy() crea una copia independiente.';}
+  else{e='💪';t='¡Sigue practicando!';m='Tip clave: ref = lst NO copia la lista, ambas apuntan al mismo objeto. Usa .copy() para independencia.';}
+  document.getElementById('end-emoji').textContent=e;document.getElementById('end-title').textContent=t;document.getElementById('end-message').textContent=m;
+}
+</script>
+{% endblock %}

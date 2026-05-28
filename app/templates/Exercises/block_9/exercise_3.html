@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_9" class="back-link">← Bloque 09</a>
+      <div class="block-tag">Bloque 09 · Ejercicio 3</div>
+      <h1>Recorrer coordenadas</h1>
+      <p class="block-desc">Itera sobre lista de tuplas con for.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Recorre una lista de coordenadas (tuplas) con for e imprime x e y.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_9.py</span>
+        </div>
+        <pre class="code-body">coordinates = [(1,2),(3,4),(5,6)]
+result = []
+for x, y in coordinates:
+    result.append({"x": x, "y": y})
+return result</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if coordenadas is defined %}<div class="result-grid">{% for c in coordenadas %}<div class="result-card"><div class="result-body"><p><strong>x:</strong> {{c.x}} · <strong>y:</strong> {{c.y}}</p></div></div>{% endfor %}</div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_9/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_9" class="block-nav-next">Volver al Bloque 09 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

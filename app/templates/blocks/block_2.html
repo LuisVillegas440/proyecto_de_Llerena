@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-page">
+
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 02</div>
+      <h1>Variables y <span class="accent">Tipos de Datos</span></h1>
+      <p class="block-desc">
+        Python tiene tipos simples como int, float, str y bool, y tipos complejos como
+        list, tuple, dict y set. Aprenderás a declararlos, acceder por índice y usar slicing.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>Tipos simples y complejos</h2>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🔢</div>
+          <h3>Tipos simples</h3>
+          <p><code>int</code> — entero · <code>float</code> — decimal · <code>str</code> — texto · <code>bool</code> — True/False · <code>None</code> — ausencia de valor</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">📦</div>
+          <h3>Tipos complejos</h3>
+          <p><code>list</code> — ordenada y mutable · <code>tuple</code> — inmutable · <code>dict</code> — clave:valor · <code>set</code> — elementos únicos</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Declaración, índices y slicing</h2>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">tipos.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">from</span> typing <span class="kw">import</span> List, Tuple, Dict, Set, Any
+
+<span class="cm"># Tipos simples</span>
+entero:   int   = <span class="num">19</span>
+flotante: float = <span class="num">3.14</span>
+cadena:   str   = <span class="str">"Hello World"</span>
+booleano: bool  = <span class="kw">True</span>
+nulo              = <span class="kw">None</span>
+
+<span class="cm"># Tipos complejos</span>
+lista:       List[Any]       = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="str">"python"</span>, <span class="kw">True</span>]
+tupla:       Tuple           = (<span class="num">1</span>, <span class="str">"hello"</span>, <span class="num">3.14</span>)
+diccionario: Dict[str, Any]  = {<span class="str">"nombre"</span>: <span class="str">"Juan"</span>, <span class="str">"edad"</span>: <span class="num">25</span>}
+conjunto:    Set[int]        = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>}
+
+<span class="cm"># Acceso por índice (desde 0)</span>
+lista = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>]
+<span class="fn">print</span>(lista[<span class="num">0</span>])   <span class="cm"># 10  → primero</span>
+<span class="fn">print</span>(lista[<span class="num">-1</span>])  <span class="cm"># 40  → último</span>
+
+<span class="cm"># Slicing [inicio:fin] — incluye inicio, NO fin</span>
+<span class="fn">print</span>(lista[<span class="num">1</span>:<span class="num">4</span>])  <span class="cm"># [20, 30, 40]</span>
+<span class="fn">print</span>(lista[:<span class="num">3</span>])   <span class="cm"># [10, 20, 30]</span>
+<span class="fn">print</span>(lista[<span class="num">-2</span>:])  <span class="cm"># [30, 40]</span></pre>
+      </div>
+      <div class="code-notes">
+        <div class="note"><span class="note-dot teal"></span><p>Python cuenta desde <strong>0</strong> — el primer elemento es índice 0</p></div>
+        <div class="note"><span class="note-dot blue"></span><p>Índice <strong>-1</strong> siempre apunta al último elemento</p></div>
+        <div class="note"><span class="note-dot purple"></span><p>Slicing <strong>[inicio:fin]</strong> incluye inicio pero NO incluye fin</p></div>
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_2/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Todos los tipos</h3>
+          <p>Declara una variable de cada tipo simple y complejo e imprímelas.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_2/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Índices y slicing</h3>
+          <p>Crea una lista con 5 elementos. Imprime el primero, el último y lista[1:4].</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_2/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Clase con tipos</h3>
+          <p>Crea una clase con un método que declare un str, una list y un dict, y retorne datos de cada uno.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_2" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Adivina el Tipo</h3>
+            <p>Identifica el tipo de dato Python de cada valor. int, float, str...</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_1" class="back-link">← Bloque 01</a>
+      <a href="/blocks/block_3" class="block-nav-next">Bloque 03 →</a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

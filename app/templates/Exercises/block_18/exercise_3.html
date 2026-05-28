@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_18" class="back-link">← Volver al Bloque 20</a>
+      <div class="block-tag">Bloque 20 · Ejercicio 3</div>
+      <h1>Herencia con <span class="accent">Persona</span></h1>
+      <p class="block-desc">Cliente y Empleado heredan de Persona — reutilizan código y añaden comportamiento propio.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span>
+        <p>Crea <strong>Persona</strong> como clase base. <strong>Cliente</strong> y <strong>Empleado</strong> heredan de ella con <code>super().__init__()</code> y sobreescriben <code>presentarse()</code>.</p>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🧬</div>
+          <h3>Herencia (IS-A)</h3>
+          <p>Cliente <strong>ES una</strong> Persona. Hereda <code>nombre</code> y <code>presentarse()</code> del padre. Con <code>super().__init__(nombre)</code> llama al constructor del padre.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🔁</div>
+          <h3>Sobreescritura (Override)</h3>
+          <p>Cada subclase redefine <code>presentarse()</code> con su propio comportamiento. Esto es la base del polimorfismo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Código</div>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block18_exercise_extra.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">class</span> <span class="cn">Persona</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre):
+        <span class="self">self</span>.nombre = nombre
+    <span class="kw">def</span> <span class="fn">presentarse</span>(<span class="self">self</span>):
+        <span class="kw">return</span> <span class="str">f"Hi, I'm {<span class="self">self</span>.nombre}"</span>
+
+<span class="kw">class</span> <span class="cn">Cliente</span>(<span class="cn">Persona</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, correo):
+        <span class="fn">super</span>().__init__(nombre)   <span class="cm"># llama al padre</span>
+        <span class="self">self</span>.correo = correo
+    <span class="kw">def</span> <span class="fn">presentarse</span>(<span class="self">self</span>):
+        <span class="kw">return</span> <span class="str">f"Hi, I'm {<span class="self">self</span>.nombre} — {<span class="self">self</span>.correo}"</span>
+
+<span class="kw">class</span> <span class="cn">Empleado</span>(<span class="cn">Persona</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, salario):
+        <span class="fn">super</span>().__init__(nombre)
+        <span class="self">self</span>.salario = salario
+    <span class="kw">def</span> <span class="fn">presentarse</span>(<span class="self">self</span>):
+        <span class="kw">return</span> <span class="str">f"Hi, I'm {<span class="self">self</span>.nombre} — ${<span class="self">self</span>.salario}"</span></pre>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>{{ resultado.concept }}</h2>
+      <div class="result-grid">
+        {% for p in resultado.personas %}
+        <div class="result-card" style="flex-direction:column; align-items:flex-start; gap:0.4rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="result-num">👤</span>
+            <h3>{{ p.class }}</h3>
+          </div>
+          <p style="margin-left:3rem;">{{ p.presentation }}</p>
+          {% if p.extra is defined %}
+          <p style="margin-left:3rem; color:var(--accent); font-size:0.85rem;">{{ p.extra }}</p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_18/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/Exercises/block_18/exercise_4" class="block-nav-next">Ejercicio 4 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

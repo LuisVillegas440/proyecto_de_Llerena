@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 14</div>
+      <h1>Desempaquetado <span class="accent">(Unpacking)</span></h1>
+      <p class="block-desc">
+        Aprende a desempaquetar listas, tuplas y diccionarios de forma elegante.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué es el unpacking?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">📦</div>
+          <h3>Asignación múltiple</h3>
+          <p>
+            El desempaquetado permite extraer elementos de listas o tuplas
+            y asignarlos a variables en una sola línea.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">✨</div>
+          <h3>* y **</h3>
+          <p>
+            El operador <code>*</code> captura múltiples valores y
+            <code>**</code> desempaqueta diccionarios como argumentos.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Unpacking en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">unpacking.py</span>
+        </div>
+
+        <pre class="code-body"><span class='cm'># Tuplas y listas</span>
+a, b, c = [<span class='num'>1</span>, <span class='num'>2</span>, <span class='num'>3</span>]
+
+primero, *resto = [<span class='num'>10</span>, <span class='num'>20</span>, <span class='num'>30</span>, <span class='num'>40</span>]
+
+<span class='fn'>print</span>(primero)  
+<span class='cm'># 10</span>
+
+<span class='fn'>print</span>(resto)    
+<span class='cm'># [20, 30, 40]</span>
+
+<span class='cm'># Diccionarios como argumentos</span>
+<span class='kw'>def</span> <span class='fn'>multiplicar</span>(a, b, c):
+    <span class='kw'>return</span> a * b * c
+
+datos = {
+    <span class='str'>'a'</span>: <span class='num'>2</span>,
+    <span class='str'>'b'</span>: <span class='num'>3</span>,
+    <span class='str'>'c'</span>: <span class='num'>4</span>
+}
+
+<span class='fn'>print</span>(<span class='fn'>multiplicar</span>(**datos))  
+<span class='cm'># 24</span></pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>El unpacking mejora la legibilidad y reduce líneas de código</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p><code>*resto</code> captura todos los elementos sobrantes en una lista</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p><code>**diccionario</code> permite enviar claves como parámetros de funciones</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_14/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Desempaquetar listas</h3>
+          <p>Asigna elementos de una lista a múltiples variables.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_14/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Uso de *</h3>
+          <p>Captura varios valores usando el operador * en una asignación.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_14/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Diccionarios y **</h3>
+          <p>Envía un diccionario como argumentos de una función usando **.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_14" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Desempaquetado: ¿qué valor queda?</h3>
+            <p>Lee el unpacking y elige el valor correcto de cada variable.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_13" class="back-link">← Bloque 13</a>
+      <a href="/blocks/block_15" class="block-nav-next">Bloque 15 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_20" class="back-link">← Bloque 19-UML</a>
+      <div class="block-tag">Bloque 19-UML · Ejercicio 1</div>
+      <h1>Identificar relaciones</h1>
+      <p class="block-desc">Nombra todas las relaciones UML del ejemplo integrado.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Identifica y nombra todas las relaciones UML del ejemplo integrado.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_20.py</span>
+        </div>
+        <pre class="code-body"># Herencia:    class Cliente(Persona)
+# Agregación:   Venta(cliente) — cliente viene de afuera
+# Composición:  self.detalles.append(DetalleVenta(...))
+# Asociación:   venta.crear(empresa) — uso puntual
+# Interfaz:     class Venta(ICrud) — cumple contrato</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid">{% for r in resultado.relations %}<div class="result-card"><div class="result-body"><h3>{{r.relation}}</h3><p><strong>Ejemplo:</strong> {{r.example}}</p><p>{{r.description}}</p></div></div>{% endfor %}</div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_20" class="back-link">← Bloque 20</a>
+      <a href="/Exercises/block_20/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

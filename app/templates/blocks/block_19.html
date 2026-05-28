@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 18</div>
+      <h1>Principios POO y <span class="accent">Conceptos Avanzados</span></h1>
+      <p class="block-desc">
+        Profundiza en los principios SOLID y patrones de diseño aplicados a Python.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>Principios SOLID</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">🧠</div>
+          <h3>Código mantenible</h3>
+          <p>
+            Los principios SOLID ayudan a crear aplicaciones organizadas,
+            escalables y fáciles de mantener.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">🏗️</div>
+          <h3>Diseño orientado a objetos</h3>
+          <p>
+            Mejoran la reutilización del código y reducen el acoplamiento
+            entre clases y componentes.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>SOLID en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">solid.py</span>
+        </div>
+
+        <pre class="code-body"><span class='kw'>from</span> abc <span class='kw'>import</span> ABC, abstractmethod
+
+<span class='kw'>class</span> <span class='cn'>ICrud</span>(ABC):
+
+    @abstractmethod
+    <span class='kw'>def</span> <span class='fn'>crear</span>(<span class='self'>self</span>):
+        <span class='kw'>pass</span>
+
+    @abstractmethod
+    <span class='kw'>def</span> <span class='fn'>leer</span>(<span class='self'>self</span>):
+        <span class='kw'>pass</span>
+
+<span class='kw'>class</span> <span class='cn'>UsuarioRepo</span>(<span class='cn'>ICrud</span>):
+
+    <span class='kw'>def</span> <span class='fn'>crear</span>(<span class='self'>self</span>):
+        <span class='kw'>return</span> <span class='str'>'Usuario creado'</span>
+
+    <span class='kw'>def</span> <span class='fn'>leer</span>(<span class='self'>self</span>):
+        <span class='kw'>return</span> <span class='str'>'Usuario leído'</span></pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>SRP indica que una clase debe tener una sola responsabilidad</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>Las interfaces ayudan a desacoplar componentes del sistema</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>SOLID mejora la escalabilidad y reutilización del código</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_19/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Single Responsibility</h3>
+          <p>Separa responsabilidades dentro de distintas clases.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_19/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Interfaces y abstracción</h3>
+          <p>Implementa interfaces usando clases abstractas en Python.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_19/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Aplicando SOLID</h3>
+          <p>Crea un pequeño sistema siguiendo principios SOLID.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_19" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Principios POO: ¿cuál aplica?</h3>
+            <p>¿El código sigue SRP, LSP u otro principio SOLID?</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_17" class="back-link">← Bloque 17</a>
+      <a href="/blocks/block_20" class="block-nav-next">Bloque 19 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

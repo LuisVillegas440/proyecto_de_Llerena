@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_15" class="back-link">← Bloque 15</a>
+      <div class="block-tag">Bloque 15 · Ejercicio 1</div>
+      <h1>map() — incrementar</h1>
+      <p class="block-desc">Aplica una función a cada elemento.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Usa map() para incrementar en 1 cada elemento de [2,4,6].</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_15.py</span>
+        </div>
+        <pre class="code-body">numbers   = [2, 4, 6]
+result    = list(map(lambda x: x + 1, numbers))
+# [3, 5, 7]
+return {"original": numbers, "incremented": result}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_15" class="back-link">← Bloque 15</a>
+      <a href="/Exercises/block_15/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

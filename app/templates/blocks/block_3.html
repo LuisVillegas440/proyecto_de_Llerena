@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 03</div>
+      <h1>Operadores en <span class="accent">Python</span></h1>
+      <p class="block-desc">Aprende los operadores aritméticos, de comparación, lógicos y de identidad que Python ofrece para operar con datos.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>Tipos de operadores</h2>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🔢</div>
+          <h3>Aritméticos</h3>
+          <p><code>+</code> suma · <code>-</code> resta · <code></code> multiplicación · <code>/</code> división · <code>//</code> entera · <code>%</code> módulo · <code>*</code> potencia</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">⚖️</div>
+          <h3>Comparación e identidad</h3>
+          <p><code>==</code> igual · <code>!=</code> distinto · <code>&gt;</code> mayor · <code>&lt;</code> menor · <code>is</code> misma referencia · <code>is not</code> distinta referencia</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Operadores en acción</h2>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">operators.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># Aritméticos</span>
+a, b = <span class="num">20</span>, <span class="num">4</span>
+<span class="fn">print</span>(a + b)   <span class="cm"># 24</span>
+<span class="fn">print</span>(a - b)   <span class="cm"># 16</span>
+<span class="fn">print</span>(a * b)   <span class="cm"># 80</span>
+<span class="fn">print</span>(a / b)   <span class="cm"># 5.0</span>
+<span class="fn">print</span>(a // b)  <span class="cm"># 5  → división entera</span>
+<span class="fn">print</span>(a % b)   <span class="cm"># 0  → módulo (resto)</span>
+<span class="fn">print</span>(a ** b)  <span class="cm"># 160000 → potencia</span>
+
+<span class="cm"># Identidad: == compara valores, is compara referencia</span>
+list_a = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+list_b = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+list_c = list_a
+<span class="fn">print</span>(list_a == list_b)  <span class="cm"># True  → mismo valor</span>
+<span class="fn">print</span>(list_a <span class="kw">is</span> list_b)  <span class="cm"># False → distinta referencia</span>
+<span class="fn">print</span>(list_a <span class="kw">is</span> list_c)  <span class="cm"># True  → misma referencia</span>
+
+<span class="cm"># Precedencia: ** > * / % // > + -</span>
+result = <span class="num">2</span> + <span class="num">1</span> * <span class="num">2</span> % <span class="num">2</span> + (<span class="num">2</span> ** <span class="num">1</span>) // <span class="num">2</span>
+<span class="fn">print</span>(result)  <span class="cm"># 3</span></pre>
+      </div>
+      <div class="code-notes">
+        <div class="note"><span class="note-dot teal"></span><p><code>==</code> compara <strong>valores</strong> · <code>is</code> compara <strong>referencia en memoria</strong></p></div>
+        <div class="note"><span class="note-dot blue"></span><p><code>//</code> retorna el cociente entero · <code>%</code> retorna el resto de la división</p></div>
+        <div class="note"><span class="note-dot purple"></span><p>La precedencia sigue el orden matemático: paréntesis → potencia → multiplicación → suma</p></div>
+      </div>
+    </section>
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_3/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Operadores aritméticos</h3>
+          <p>Aplica las 7 operaciones aritméticas sobre dos números y muestra los resultados.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_3/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>== vs is</h3>
+          <p>Compara listas con == e is para entender la diferencia entre valor e identidad.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_3/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Precedencia de operadores</h3>
+          <p>Evalúa una expresión compleja paso a paso siguiendo el orden de precedencia.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_3" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Calcula el Resultado</h3>
+            <p>Evalúa expresiones con operadores: +, -, %, //, **, ==...</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_2" class="back-link">← Bloque 02</a>
+      <a href="/blocks/block_4" class="block-nav-next">Bloque 04 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

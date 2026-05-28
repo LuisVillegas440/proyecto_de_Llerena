@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_16" class="back-link">← Bloque 16</a>
+      <div class="block-tag">Bloque 16 · Ejercicio 1</div>
+      <h1>Escribir y leer .txt</h1>
+      <p class="block-desc">Escribe y lee un archivo de texto.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Escribe 'Python' en un archivo y léelo.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_16.py</span>
+        </div>
+        <pre class="code-body">with open("python.txt", "w") as f:
+    f.write("Python\n")
+
+with open("python.txt", "r") as f:
+    content = f.read()
+
+return {"content": content.strip()}  # "Python"</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_16" class="back-link">← Bloque 16</a>
+      <a href="/Exercises/block_16/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

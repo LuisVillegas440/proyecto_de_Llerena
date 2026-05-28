@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_20" class="back-link">← Bloque 19-UML</a>
+      <div class="block-tag">Bloque 19-UML · Ejercicio 3</div>
+      <h1>Ejemplo integrado completo</h1>
+      <p class="block-desc">Todas las relaciones UML funcionando juntas.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Crea la clase Factura con composición hacia DetalleFactura.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_20.py</span>
+        </div>
+        <pre class="code-body"># Ejemplo integrado
+empresa = Empresa("SuperMaxi")
+cliente = Cliente("C001","Daniel","d@mail.com")
+p1 = Producto("P01","Laptop",900)
+p2 = Producto("P02","Mouse",25)
+
+venta = Venta(cliente)    # Agregación
+venta.agregar(p1, 1)      # Composición
+venta.agregar(p2, 2)      # Composición
+venta.crear(empresa)      # Asociación
+# Total: 900 + 50 = 950</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>empresa:</strong> {{resultado.creation.empresa}}</p><p><strong>cliente:</strong> {{resultado.cliente}}</p><p><strong>total:</strong> ${{resultado.total}}</p>{% for d in resultado.detalles %}<p>{{d.product}} x{{d.quantity}} = ${{d.subtotal}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_20/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_20" class="block-nav-next">Volver al Bloque 20 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

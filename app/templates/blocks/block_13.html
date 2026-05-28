@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 13</div>
+      <h1>Decoradores</h1>
+      <p class="block-desc">
+        Aprende a usar decoradores para agregar funcionalidad a funciones existentes.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué son los decoradores?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">🧠</div>
+          <h3>Funciones avanzadas</h3>
+          <p>
+            Un decorador es una función que recibe otra función y le agrega
+            comportamiento sin modificar su código original.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">⚙️</div>
+          <h3>Uso en Flask</h3>
+          <p>
+            En Flask, las rutas como <code>@app.route()</code> son decoradores
+            que conectan funciones con URLs del sistema.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Decoradores en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">decoradores.py</span>
+        </div>
+
+        <pre class="code-body"><span class='kw'>def</span> <span class='fn'>mayusculas</span>(func):
+
+    <span class='kw'>def</span> <span class='fn'>wrapper</span>(*args, **kwargs):
+        resultado = func(*args, **kwargs)
+        <span class='kw'>return</span> resultado.upper()
+
+    <span class='kw'>return</span> wrapper
+
+@mayusculas
+<span class='kw'>def</span> <span class='fn'>saludar</span>():
+    <span class='kw'>return</span> <span class='str'>'hola mundo'</span>
+
+<span class='fn'>print</span>(<span class='fn'>saludar</span>())  
+<span class='cm'># HOLA MUNDO</span></pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>Los decoradores permiten reutilizar lógica en múltiples funciones</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>La sintaxis <code>@decorador</code> aplica automáticamente el decorador</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>Son muy utilizados para autenticación, validaciones y logging</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_13/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Decorador básico</h3>
+          <p>Crea un decorador que muestre un mensaje antes de ejecutar una función.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_13/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Texto en mayúsculas</h3>
+          <p>Aplica un decorador que transforme el resultado a mayúsculas.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_13/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Decorador personalizado</h3>
+          <p>Implementa un decorador reutilizable con parámetros y wrapper.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_13" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Decoradores: ¿qué hace el wrapper?</h3>
+            <p>¿Qué hace el wrapper? Sigue el flujo del decorador.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_12" class="back-link">← Bloque 12</a>
+      <a href="/blocks/block_14" class="block-nav-next">Bloque 14 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

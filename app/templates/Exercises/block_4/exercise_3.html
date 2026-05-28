@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_4" class="back-link">← Bloque 04</a>
+      <div class="block-tag">Bloque 04 · Ejercicio 3</div>
+      <h1>Error de concatenación</h1>
+      <p class="block-desc">Qué pasa cuando no conviertes el input.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Sin convertir el input, imprime número + '5'. ¿Qué pasa y por qué?</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_4.py</span>
+        </div>
+        <pre class="code-body">number = "20"           # input() siempre retorna str
+result = number + "5"   # concatenación, NO suma → "205"
+# Para sumar: int(number) + 5 = 25</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>result:</strong> {{resultado.result}}</p>{% for e in resultado.explanation %}<p>{{ e }}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_4/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_4" class="block-nav-next">Volver al Bloque 04 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

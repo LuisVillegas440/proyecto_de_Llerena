@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_17" class="back-link">← Bloque 17</a>
+      <div class="block-tag">Bloque 17 · Ejercicio 1</div>
+      <h1>Mixin de promedio</h1>
+      <p class="block-desc">Usa un Mixin para calcular el promedio.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Agrega PromedioMixin con calcular_promedio(notas) e intégralo en Estudiante.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_17.py</span>
+        </div>
+        <pre class="code-body">class PromedioMixin:
+    def calcular_promedio(self, grades):
+        return round(sum(grades)/len(grades), 2)
+
+class Student(PromedioMixin):
+    def __init__(self, name, grades):
+        self.name   = name
+        self.grades = grades
+    def show_average(self):
+        return {"student":self.name,"grades":self.grades,
+                "average":self.calcular_promedio(self.grades)}
+
+s = Student("Marlon",[8.5,9.0,7.5,10.0])
+return s.show_average()  # average: 8.75</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_17" class="back-link">← Bloque 17</a>
+      <a href="/Exercises/block_17/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

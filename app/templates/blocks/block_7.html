@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 07</div>
+      <h1>Funciones y <span class="accent">Recursión</span></h1>
+      <p class="block-desc">Aprende a crear funciones reutilizables con def, parámetros posicionales y *args, y a implementar recursión.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>Tipos de funciones</h2>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">📦</div>
+          <h3>Parámetros y *args</h3>
+          <p>Los parámetros son los valores que recibe una función. Con <code>*args</code> puedes recibir un número variable de argumentos positivos.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🔁</div>
+          <h3>Recursión</h3>
+          <p>Una función recursiva se llama a sí misma. Siempre debe tener un <strong>caso base</strong> que detenga la recursión para evitar desbordamiento de pila.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Funciones en acción</h2>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">functions.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># Función simple con return</span>
+<span class="kw">def</span> <span class="fn">double_number</span>(number):
+    <span class="kw">return</span> number * <span class="num">2</span>
+
+<span class="fn">print</span>(<span class="fn">double_number</span>(<span class="num">7</span>))  <span class="cm"># 14</span>
+
+<span class="cm"># *args: número variable de argumentos</span>
+<span class="kw">def</span> <span class="fn">sum_numbers</span>(*numbers):
+    <span class="kw">return</span> <span class="fn">sum</span>(numbers)
+
+<span class="fn">print</span>(<span class="fn">sum_numbers</span>(<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>))  <span class="cm"># 100</span>
+
+<span class="cm"># Recursión: factorial</span>
+<span class="kw">def</span> <span class="fn">factorial</span>(n):
+    <span class="kw">if</span> n == <span class="num">0</span>:          <span class="cm"># caso base</span>
+        <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="num">1</span>)
+
+<span class="fn">print</span>(<span class="fn">factorial</span>(<span class="num">5</span>))  <span class="cm"># 120 → 5×4×3×2×1</span></pre>
+      </div>
+      <div class="code-notes">
+        <div class="note"><span class="note-dot teal"></span><p><code>*args</code> captura todos los argumentos positivos como una <strong>tupla</strong></p></div>
+        <div class="note"><span class="note-dot blue"></span><p>La recursión sin caso base genera <strong>RecursionError</strong> — Python limita a ~1000 llamadas anidadas</p></div>
+        <div class="note"><span class="note-dot purple"></span><p><code>sum(iterable)</code> es una función built-in que suma todos los elementos de una colección</p></div>
+      </div>
+    </section>
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_7/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Doble de un número</h3>
+          <p>Función que recibe un número y retorna su doble.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_7/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Suma con *args</h3>
+          <p>Función que acepta cualquier cantidad de números y los suma todos.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_7/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Factorial recursivo</h3>
+          <p>Calcula el factorial de 5 usando una función recursiva con caso base.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_7" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>¿Qué retorna la función?</h3>
+            <p>Lee la función y la llamada, elige el valor de retorno.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_6" class="back-link">← Bloque 06</a>
+      <a href="/blocks/block_8" class="block-nav-next">Bloque 08 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

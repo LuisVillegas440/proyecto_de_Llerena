@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_16" class="back-link">← Bloque 16</a>
+      <div class="block-tag">Bloque 16 · Ejercicio 2</div>
+      <h1>Guardar y leer JSON</h1>
+      <p class="block-desc">Serializa y deserializa un diccionario con JSON.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Guarda {"x":10, "y":20} en JSON y vuelve a cargarlo.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_16.py</span>
+        </div>
+        <pre class="code-body">import json
+data = {"x": 10, "y": 20}
+with open("data.json", "w") as f:
+    json.dump(data, f, indent=4)
+
+with open("data.json", "r") as f:
+    loaded = json.load(f)
+return loaded  # {"x": 10, "y": 20}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_16/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_16/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

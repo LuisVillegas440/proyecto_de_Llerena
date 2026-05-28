@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_18" class="back-link">← Volver al Bloque 20</a>
+      <div class="block-tag">Bloque 20 · Ejercicio 4</div>
+      <h1>Polimorfismo con <span class="accent">Animales</span></h1>
+      <p class="block-desc">Mismo método <code>sound()</code>, comportamiento diferente en cada clase — eso es polimorfismo.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span>
+        <p>Crea <strong>Dog</strong>, <strong>Cat</strong> y <strong>Cow</strong> que heredan de <strong>Animal</strong> y sobreescriben <code>sound()</code>. Itera sobre una lista de animales y llama al mismo método en todos.</p>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🎭</div>
+          <h3>Polimorfismo</h3>
+          <p>Un mismo método (<code>sound()</code>) produce <strong>resultados diferentes</strong> según el objeto. El código que lo llama no necesita saber de qué tipo es el animal.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🔄</div>
+          <h3>Duck Typing</h3>
+          <p>En Python, si un objeto tiene el método, puede usarse. No importa de qué clase es — solo importa que responda a <code>sound()</code>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Código</div>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block18_exercise_extra.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">class</span> <span class="cn">Animal</span>:
+    <span class="kw">def</span> <span class="fn">sound</span>(<span class="self">self</span>): <span class="kw">return</span> <span class="str">""</span>
+
+<span class="kw">class</span> <span class="cn">Dog</span>(<span class="cn">Animal</span>):
+    <span class="kw">def</span> <span class="fn">sound</span>(<span class="self">self</span>): <span class="kw">return</span> <span class="str">"Woof!"</span>
+
+<span class="kw">class</span> <span class="cn">Cat</span>(<span class="cn">Animal</span>):
+    <span class="kw">def</span> <span class="fn">sound</span>(<span class="self">self</span>): <span class="kw">return</span> <span class="str">"Meow!"</span>
+
+<span class="kw">class</span> <span class="cn">Cow</span>(<span class="cn">Animal</span>):
+    <span class="kw">def</span> <span class="fn">sound</span>(<span class="self">self</span>): <span class="kw">return</span> <span class="str">"Moo!"</span>
+
+<span class="cm"># Polimorfismo en acción</span>
+animals = [<span class="cn">Dog</span>(), <span class="cn">Cat</span>(), <span class="cn">Cow</span>()]
+<span class="kw">for</span> animal <span class="kw">in</span> animals:
+    <span class="fn">print</span>(animal.<span class="fn">sound</span>())   <span class="cm"># mismo método, diferente resultado</span></pre>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>{{ resultado.concept }}</h2>
+      <div class="result-grid">
+        {% for a in resultado.animals %}
+        <div class="result-card">
+          <span class="result-num">
+            {% if a.animal == 'Dog' %}🐶
+            {% elif a.animal == 'Cat' %}🐱
+            {% else %}🐄{% endif %}
+          </span>
+          <div>
+            <h3>{{ a.animal }}</h3>
+            <p>sound() → <strong>{{ a.sound }}</strong></p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_18/exercise_3" class="back-link">← Ejercicio 3</a>
+      <a href="/Exercises/block_18/exercise_5" class="block-nav-next">Ejercicio 5 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

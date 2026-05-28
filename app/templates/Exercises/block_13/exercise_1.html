@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_13" class="back-link">← Bloque 13</a>
+      <div class="block-tag">Bloque 13 · Ejercicio 1</div>
+      <h1>Decorador básico</h1>
+      <p class="block-desc">Crea un decorador que imprime antes de ejecutar.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Crea un decorador que imprima 'Iniciando...' antes de ejecutar la función.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_13.py</span>
+        </div>
+        <pre class="code-body">def start_decorator(func):
+    def wrapper(*args, **kwargs):
+        log    = "Starting..."
+        result = func(*args, **kwargs)
+        return {"log": log, "result": result}
+    return wrapper
+
+@start_decorator
+def say_hello():
+    return "Hello world"
+
+result = say_hello()
+# {"log": "Starting...", "result": "Hello world"}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>log:</strong> {{resultado.result.log}}</p><p><strong>result:</strong> {{resultado.result.result}}</p></div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_13" class="back-link">← Bloque 13</a>
+      <a href="/Exercises/block_13/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

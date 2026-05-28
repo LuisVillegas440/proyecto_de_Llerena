@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 06</div>
+      <h1>Bucles <span class="accent">for / while</span></h1>
+      <p class="block-desc">Aprende a repetir acciones con for y while, a iterar colecciones con enumerate(), y a crear listas con comprensión.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>for vs while</h2>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🔁</div>
+          <h3>for</h3>
+          <p>Itera sobre una secuencia (lista, rango, string). Úsalo cuando <strong>sabes cuántas veces</strong> vas a repetir. <code>enumerate()</code> da índice + valor.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🔄</div>
+          <h3>while</h3>
+          <p>Repite <strong>mientras una condición sea True</strong>. Úsalo cuando no sabes cuántas iteraciones necesitas. Recuerda actualizar la variable para evitar bucles infinitos.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Bucles en acción</h2>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">loops.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># while: contar del 1 al 10</span>
+numbers = []
+counter = <span class="num">1</span>
+<span class="kw">while</span> counter <= <span class="num">10</span>:
+    numbers.append(counter)
+    counter += <span class="num">1</span>
+<span class="cm"># [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</span>
+
+<span class="cm"># for + enumerate: índice y valor</span>
+fruits = [<span class="str">"Apple"</span>, <span class="str">"Banana"</span>, <span class="str">"Orange"</span>, <span class="str">"Mango"</span>]
+<span class="kw">for</span> index, fruit <span class="kw">in</span> <span class="fn">enumerate</span>(fruits):
+    <span class="fn">print</span>(<span class="str">f"{index}: {fruit}"</span>)
+
+<span class="cm"># List comprehension: cuadrados de pares del 1 al 10</span>
+even_squares = [n ** <span class="num">2</span> <span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">11</span>) <span class="kw">if</span> n % <span class="num">2</span> == <span class="num">0</span>]
+<span class="cm"># [4, 16, 36, 64, 100]</span></pre>
+      </div>
+      <div class="code-notes">
+        <div class="note"><span class="note-dot teal"></span><p><code>enumerate(lista)</code> retorna pares <strong>(índice, valor)</strong> — evita usar <code>range(len(lista))</code></p></div>
+        <div class="note"><span class="note-dot blue"></span><p>La <strong>comprensión de lista</strong> <code>[expr for x in iterable if cond]</code> es más concisa que un for con append</p></div>
+        <div class="note"><span class="note-dot purple"></span><p>En <code>while</code> siempre actualiza el contador — un while sin actualización crea un <strong>bucle infinito</strong></p></div>
+      </div>
+    </section>
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_6/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Contar con while</h3>
+          <p>Genera una lista con los números del 1 al 10 usando un bucle while.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_6/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>for + enumerate</h3>
+          <p>Recorre una lista de frutas mostrando el índice y el nombre de cada una.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_6/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>List comprehension</h3>
+          <p>Genera los cuadrados de los números pares del 1 al 10 en una sola línea.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_6" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>¿Qué genera el bucle?</h3>
+            <p>Decide qué genera el bucle: for, while o list comprehension.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_5" class="back-link">← Bloque 05</a>
+      <a href="/blocks/block_7" class="block-nav-next">Bloque 07 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 16</div>
+      <h1>Archivos y <span class="accent">JSON</span></h1>
+      <p class="block-desc">
+        Aprende a leer, escribir archivos de texto y trabajar con datos JSON.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué son los archivos y JSON?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">📂</div>
+          <h3>Lectura y escritura</h3>
+          <p>
+            Python permite crear, leer y modificar archivos usando
+            <code>open()</code> y bloques <code>with</code>.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">🔗</div>
+          <h3>Formato JSON</h3>
+          <p>
+            JSON se utiliza para intercambiar datos entre aplicaciones,
+            APIs y servidores de manera estructurada.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Archivos y JSON en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">json_files.py</span>
+        </div>
+
+        <pre class="code-body"><span class='kw'>import</span> json
+
+<span class='cm'># Escribir JSON</span>
+datos = {
+    <span class='str'>'nombre'</span>: <span class='str'>'Marlon'</span>,
+    <span class='str'>'edad'</span>: <span class='num'>20</span>
+}
+
+<span class='kw'>with</span> <span class='fn'>open</span>(<span class='str'>'datos.json'</span>, <span class='str'>'w'</span>) <span class='kw'>as</span> f:
+    json.dump(datos, f)
+
+<span class='cm'># Leer JSON</span>
+<span class='kw'>with</span> <span class='fn'>open</span>(<span class='str'>'datos.json'</span>, <span class='str'>'r'</span>) <span class='kw'>as</span> f:
+    cargado = json.load(f)
+
+<span class='fn'>print</span>(cargado[<span class='str'>'nombre'</span>])  
+<span class='cm'># Marlon</span></pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p><code>open()</code> permite trabajar con archivos de texto y datos</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p><code>json.dump()</code> guarda datos Python dentro de un archivo JSON</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p><code>json.load()</code> convierte un archivo JSON en un diccionario Python</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_16/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Crear archivos</h3>
+          <p>Escribe texto dentro de un archivo utilizando open().</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_16/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Guardar JSON</h3>
+          <p>Convierte un diccionario Python en un archivo JSON.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_16/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Leer datos JSON</h3>
+          <p>Lee información almacenada en un archivo JSON.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_16" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>¿JSON o texto plano?</h3>
+            <p>¿json.dump o json.load? ¿open(w) o open(a)? Elige correcto.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_15" class="back-link">← Bloque 15</a>
+      <a href="/blocks/block_17" class="block-nav-next">Bloque 17 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

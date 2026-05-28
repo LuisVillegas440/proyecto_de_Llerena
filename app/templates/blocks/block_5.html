@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 05</div>
+      <h1>Condicionales <span class="accent">if / elif / else</span></h1>
+      <p class="block-desc">Aprende a tomar decisiones en tu código. Las estructuras condicionales son la base de toda lógica de programación.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>Flujo condicional</h2>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🔀</div>
+          <h3>if / elif / else</h3>
+          <p><code>if</code> evalúa la primera condición · <code>elif</code> evalúa condiciones alternativas · <code>else</code> captura todo lo demás. Solo se ejecuta un bloque.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🔗</div>
+          <h3>Operadores lógicos</h3>
+          <p><code>and</code> — ambas condiciones verdaderas · <code>or</code> — al menos una · <code>not</code> — niega una condición</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Condicionales en práctica</h2>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">conditionals.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># Par o impar</span>
+number = <span class="num">15</span>
+<span class="kw">if</span> number % <span class="num">2</span> == <span class="num">0</span>:
+    result = <span class="str">f"{number} is even"</span>
+<span class="kw">else</span>:
+    result = <span class="str">f"{number} is odd"</span>
+
+<span class="cm"># Calificación con elif</span>
+grade = <span class="num">85.0</span>
+<span class="kw">if</span> grade >= <span class="num">90</span>:   letter = <span class="str">"A"</span>
+<span class="kw">elif</span> grade >= <span class="num">80</span>: letter = <span class="str">"B"</span>
+<span class="kw">elif</span> grade >= <span class="num">70</span>: letter = <span class="str">"C"</span>
+<span class="kw">else</span>:             letter = <span class="str">"D"</span>
+
+<span class="cm"># Múltiples condiciones con and</span>
+username = <span class="str">"admin"</span>
+password = <span class="str">"123"</span>
+<span class="kw">if</span> username == <span class="str">"admin"</span> <span class="kw">and</span> password == <span class="str">"123"</span>:
+    <span class="fn">print</span>(<span class="str">"Welcome"</span>)</pre>
+      </div>
+      <div class="code-notes">
+        <div class="note"><span class="note-dot teal"></span><p>Solo se ejecuta el primer bloque cuya condición sea <strong>True</strong></p></div>
+        <div class="note"><span class="note-dot blue"></span><p><code>elif</code> es más eficiente que varios <code>if</code> seguidos cuando las condiciones son excluyentes</p></div>
+        <div class="note"><span class="note-dot purple"></span><p>Python evalúa condiciones de forma <strong>corta</strong>: con <code>and</code> si la primera es False, no evalúa la segunda</p></div>
+      </div>
+    </section>
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_5/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Par o impar</h3>
+          <p>Determina si el número 15 es par o impar usando el operador módulo.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_5/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Calificación escolar</h3>
+          <p>Convierte la nota 85.0 en su letra correspondiente (A, B, C, D) con elif.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_5/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Validar credenciales</h3>
+          <p>Verifica si usuario "admin" con contraseña "123" tiene acceso, usando and.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_5" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>¿Qué rama se ejecuta?</h3>
+            <p>Determina qué bloque if/elif/else se ejecuta con los valores dados.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_4" class="back-link">← Bloque 04</a>
+      <a href="/blocks/block_6" class="block-nav-next">Bloque 06 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

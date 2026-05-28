@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-page">
+
+  <!-- HEADER -->
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_0" class="back-link">← Volver al Bloque 00</a>
+      <div class="block-tag">Bloque 0 · Ejercicio 1</div>
+      <h1>Clases de un <span class="accent">sistema</span></h1>
+      <p class="block-desc">
+        Identifica las clases que necesitarías para modelar un sistema de biblioteca.
+        Este ejercicio te entrena a pensar en objetos del mundo real y convertirlos en clases.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <!-- ENUNCIADO -->
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box">
+        <span class="idea-label">Ejercicio</span>
+        <p>Identifica 5 clases para modelar un sistema de biblioteca.</p>
+      </div>
+      <br>
+      <p>
+        Antes de ver la solución, piensa: ¿qué entidades existen en una biblioteca?
+        ¿Qué cosas tienen <strong>atributos</strong> (datos) y <strong>métodos</strong> (acciones)?
+      </p>
+    </section>
+
+    <!-- CONCEPTO CLAVE -->
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <h2>¿Cómo identificar una clase?</h2>
+      <p>Una clase representa una entidad del mundo real que tiene:</p>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">📦</div>
+          <h3>Atributos</h3>
+          <p>Datos que describen la entidad. Ejemplo: un Libro tiene título, autor, ISBN.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">⚙️</div>
+          <h3>Métodos</h3>
+          <p>Acciones que puede hacer. Ejemplo: un Usuario puede prestar, devolver libros.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUCIÓN -->
+    <section class="code-section">
+      <div class="section-label">✅ Solución</div>
+      <h2>Clases identificadas</h2>
+      <p>Estas son las 5 clases que modelan un sistema de biblioteca:</p>
+
+      <div class="result-grid">
+        {% for clase in clases %}
+        <div class="result-card">
+          <span class="result-num">{{ loop.index }}</span>
+          <div class="result-body">
+            <h3>{{ clase }}</h3>
+            <p>
+              {% if clase == "Book" %}
+                Representa un libro con título, autor, ISBN y disponibilidad.
+              {% elif clase == "User" %}
+                Representa un usuario con nombre, ID y lista de préstamos activos.
+              {% elif clase == "Loan" %}
+                Registra un préstamo: qué libro, a quién y en qué fecha.
+              {% elif clase == "Author" %}
+                Representa un autor con nombre, nacionalidad y lista de obras.
+              {% elif clase == "Category" %}
+                Agrupa libros por género o tema: novela, ciencia, historia, etc.
+              {% endif %}
+            </p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- CÓDIGO DE LA SOLUCIÓN -->
+    <section class="code-section">
+      <div class="section-label">💻 Código en Python</div>
+      <h2>Cómo se vería en código</h2>
+      <p>Así quedarían estas clases definidas en Python:</p>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">biblioteca.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">class</span> <span class="cn">Book</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, titulo, autor, isbn):
+        <span class="self">self</span>.titulo = titulo
+        <span class="self">self</span>.autor  = autor
+        <span class="self">self</span>.isbn   = isbn
+
+<span class="kw">class</span> <span class="cn">User</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, id_usuario):
+        <span class="self">self</span>.nombre     = nombre
+        <span class="self">self</span>.id_usuario = id_usuario
+
+<span class="kw">class</span> <span class="cn">Loan</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, libro, usuario, fecha):
+        <span class="self">self</span>.libro   = libro
+        <span class="self">self</span>.usuario = usuario
+        <span class="self">self</span>.fecha   = fecha
+
+<span class="kw">class</span> <span class="cn">Author</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, nacionalidad):
+        <span class="self">self</span>.nombre       = nombre
+        <span class="self">self</span>.nacionalidad = nacionalidad
+
+<span class="kw">class</span> <span class="cn">Category</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre):
+        <span class="self">self</span>.nombre = nombre</pre>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN EJERCICIOS -->
+    <div class="block-nav">
+      <a href="/blocks/block_0" class="back-link">← Volver al bloque</a>
+      <a href="/Exercises/block_0/exercise_2" class="block-nav-next">
+        Ejercicio 2 — Crear objetos →
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

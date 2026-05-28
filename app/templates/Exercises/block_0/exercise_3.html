@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-page">
+
+  <!-- HEADER -->
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_0" class="back-link">← Volver al Bloque 00</a>
+      <div class="block-tag">Bloque 0 · Ejercicio 3</div>
+      <h1>Clase vs <span class="accent">Objeto</span></h1>
+      <p class="block-desc">
+        Entiende la diferencia fundamental entre una clase (el molde) y un objeto
+        (la instancia). Es el concepto más importante de la POO.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <!-- ENUNCIADO -->
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box">
+        <span class="idea-label">Ejercicio</span>
+        <p>Explica la diferencia entre clase y objeto con tus propias palabras y un ejemplo.</p>
+      </div>
+      <br>
+      <p>
+        Este es uno de los conceptos más preguntados en entrevistas técnicas.
+        Entenderlo bien es la base de toda la Programación Orientada a Objetos.
+      </p>
+    </section>
+
+    <!-- CONCEPTO CLAVE -->
+    <section class="concept-section">
+      <div class="section-label">💡 Analogía</div>
+      <h2>El molde y el producto</h2>
+      <p>
+        Imagina que tienes un molde para hacer galletas. El molde es la <strong>clase</strong>.
+        Cada galleta que haces con ese molde es un <strong>objeto</strong>.
+        Todas tienen la misma forma, pero pueden tener ingredientes distintos.
+      </p>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">📐</div>
+          <h3>Clase</h3>
+          <p>El molde. Define qué atributos y métodos tendrán sus objetos. Solo existe una vez en el código.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🍪</div>
+          <h3>Objeto</h3>
+          <p>Una galleta hecha con ese molde. Puede haber muchos objetos del mismo tipo, cada uno con sus propios datos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUCIÓN -->
+    <section class="code-section">
+      <div class="section-label">✅ Solución</div>
+      <h2>La explicación</h2>
+
+      <div class="result-grid" style="grid-template-columns: 1fr;">
+        <div class="result-card" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="result-num">📐</span>
+            <h3>Clase</h3>
+          </div>
+          <p style="margin-left: 3rem;">
+            Una clase es un <strong>plano o plantilla</strong> que define la estructura
+            y el comportamiento de sus objetos. Especifica qué datos tendrán (atributos)
+            y qué acciones podrán hacer (métodos). La clase en sí no ocupa datos reales —
+            es solo la definición.
+          </p>
+        </div>
+        <div class="result-card" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span class="result-num">🍪</span>
+            <h3>Objeto</h3>
+          </div>
+          <p style="margin-left: 3rem;">
+            Un objeto es una <strong>instancia concreta</strong> creada a partir de una clase.
+            Ocupa espacio en memoria y tiene valores reales en sus atributos.
+            Puedes crear muchos objetos del mismo tipo — cada uno es independiente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓDIGO -->
+    <section class="code-section">
+      <div class="section-label">💻 Código en Python</div>
+      <h2>Clase y objetos en la práctica</h2>
+      <p>Así se ve la diferencia en código real:</p>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">clase_vs_objeto.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># CLASE — solo se define una vez</span>
+<span class="kw">class</span> <span class="cn">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, name, age):
+        <span class="self">self</span>.name = name   <span class="cm"># atributo</span>
+        <span class="self">self</span>.age  = age    <span class="cm"># atributo</span>
+
+    <span class="kw">def</span> <span class="fn">greet</span>(<span class="self">self</span>):       <span class="cm"># método</span>
+        <span class="kw">return</span> <span class="str">f"Hola, soy {<span class="self">self</span>.name}"</span>
+
+<span class="cm"># OBJETOS — instancias con datos reales</span>
+p1 = <span class="cn">Person</span>(<span class="str">"Marlon"</span>, <span class="num">20</span>)   <span class="cm"># objeto 1</span>
+p2 = <span class="cn">Person</span>(<span class="str">"Damara"</span>, <span class="num">19</span>)   <span class="cm"># objeto 2</span>
+
+<span class="cm"># Cada objeto tiene sus propios datos</span>
+<span class="fn">print</span>(p1.greet())  <span class="cm"># Hola, soy Marlon</span>
+<span class="fn">print</span>(p2.greet())  <span class="cm"># Hola, soy Damara</span>
+
+<span class="cm"># La clase sigue siendo la misma</span>
+<span class="fn">print</span>(<span class="fn">type</span>(p1))  <span class="cm"># &lt;class '__main__.Person'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(p2))  <span class="cm"># &lt;class '__main__.Person'&gt;</span></pre>
+      </div>
+
+      <div class="code-notes" style="margin-top:1.5rem">
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>La clase <strong>Person</strong> se define una sola vez — es el molde</p>
+        </div>
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p><strong>p1</strong> y <strong>p2</strong> son objetos distintos con sus propios datos</p>
+        </div>
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>Ambos son del tipo <strong>Person</strong> — creados desde la misma clase</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATO EXTRA -->
+    <section class="concept-section">
+      <div class="section-label">📌 Para recordar</div>
+      <h2>Resumen rápido</h2>
+      <div class="idea-box">
+        <span class="idea-label">Regla</span>
+        <p>
+          <strong>Clase</strong> = definición (el plano) · solo existe en el código<br>
+          <strong>Objeto</strong> = instancia (la cosa real) · ocupa memoria y tiene datos propios
+        </p>
+      </div>
+    </section>
+
+    <!-- TEXTO RETORNADO POR FLASK -->
+    {% if texto %}
+    <section class="concept-section">
+      <div class="section-label">📄 Definición del sistema</div>
+      <pre style="background:#f4f6f9; border-radius:8px; padding:1.5rem; font-size:0.95rem; white-space:pre-wrap;">{{ texto }}</pre>
+    </section>
+    {% endif %}
+
+    <!-- NAVEGACIÓN EJERCICIOS -->
+    <div class="block-nav">
+      <a href="/Exercises/block_0/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_0" class="block-nav-next">
+        Volver al Bloque 00 →
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

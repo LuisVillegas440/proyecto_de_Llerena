@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 12</div>
+      <h1>Excepciones</h1>
+      <p class="block-desc">
+        Aprende a manejar errores usando try, except, finally y raise.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué son las excepciones?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">⚠️</div>
+          <h3>Manejo de errores</h3>
+          <p>
+            Las excepciones permiten capturar errores durante la ejecución
+            para evitar que el programa se detenga inesperadamente.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">🛡️</div>
+          <h3>Bloques try y except</h3>
+          <p>
+            Con <code>try</code> se ejecuta el código riesgoso y con
+            <code>except</code> se controla el error de forma segura.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Excepciones en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">exceptions.py</span>
+        </div>
+
+        <pre class="code-body"><span class='kw'>try</span>:
+    resultado = <span class='num'>10</span> / <span class='num'>0</span>
+
+<span class='kw'>except</span> ZeroDivisionError:
+    <span class='fn'>print</span>(<span class='str'>'No se puede dividir por cero'</span>)
+
+<span class='kw'>except</span> <span class='cn'>Exception</span> <span class='kw'>as</span> e:
+    <span class='fn'>print</span>(<span class='str'>f'Error: {e}'</span>)
+
+<span class='kw'>finally</span>:
+    <span class='fn'>print</span>(<span class='str'>'Esto siempre se ejecuta'</span>)</pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p><code>try</code> contiene el código que puede generar errores</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p><code>except</code> permite manejar errores específicos sin detener el programa</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p><code>finally</code> siempre se ejecuta, ocurra o no una excepción</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_12/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>División segura</h3>
+          <p>Captura el error al intentar dividir un número entre cero.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_12/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Manejo de errores</h3>
+          <p>Usa varios bloques except para controlar diferentes excepciones.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_12/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Uso de finally</h3>
+          <p>Implementa un bloque finally que siempre se ejecute.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_12" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>¿Qué excepción se lanza?</h3>
+            <p>Identifica qué excepción lanza cada fragmento de código.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_11" class="back-link">← Bloque 11</a>
+      <a href="/blocks/block_13" class="block-nav-next">Bloque 13 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

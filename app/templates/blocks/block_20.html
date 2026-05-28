@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 19</div>
+      <h1>Relaciones UML en <span class="accent">Código</span></h1>
+      <p class="block-desc">
+        Aprende a representar relaciones UML — asociación, composición, herencia e interfaces — en Python.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>Relaciones UML</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">🧬</div>
+          <h3>Herencia y composición</h3>
+          <p>
+            La herencia representa una relación “ES UN”, mientras que
+            la composición indica que una clase contiene otra internamente.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">📐</div>
+          <h3>Diseño de sistemas</h3>
+          <p>
+            UML ayuda a planificar aplicaciones antes de programarlas,
+            facilitando la organización del código y las relaciones.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>UML en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">uml_relations.py</span>
+        </div>
+
+        <pre class="code-body"><span class='cm'># Herencia: Cliente ES una Persona</span>
+
+<span class='kw'>class</span> <span class='cn'>Persona</span>:
+
+    <span class='kw'>def</span> <span class='fn'>__init__</span>(<span class='self'>self</span>, nombre):
+        <span class='self'>self</span>.nombre = nombre
+
+<span class='kw'>class</span> <span class='cn'>Cliente</span>(<span class='cn'>Persona</span>):
+
+    <span class='kw'>def</span> <span class='fn'>__init__</span>(<span class='self'>self</span>, nombre, credito):
+
+        <span class='fn'>super</span>().__init__(nombre)
+        <span class='self'>self</span>.credito = credito
+
+<span class='cm'># Composición: Venta TIENE DetalleVenta</span>
+
+<span class='kw'>class</span> <span class='cn'>Venta</span>:
+
+    <span class='kw'>def</span> <span class='fn'>__init__</span>(<span class='self'>self</span>):
+
+        <span class='self'>self</span>.detalle = <span class='cn'>DetalleVenta</span>()
+        <span class='cm'># creado dentro de la clase</span></pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>La herencia reutiliza atributos y comportamientos entre clases</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>La composición crea objetos internos dependientes de otra clase</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>UML facilita visualizar la arquitectura antes de programar</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_20/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Relación de herencia</h3>
+          <p>Implementa una clase hija que herede atributos de otra clase.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_20/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Composición</h3>
+          <p>Crea una clase que contenga internamente otra clase.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_20/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Modelo UML</h3>
+          <p>Representa relaciones UML utilizando clases en Python.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_20" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>UML: ¿qué relación es?</h3>
+            <p>Herencia, composición, agregación o realización. ¿Cuál es?</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_19" class="back-link">← Bloque 18</a>
+      <a href="/blocks/block_18" class="block-nav-next">Bloque 20 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

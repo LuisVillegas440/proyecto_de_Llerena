@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_0" class="back-link" style="color:#a78bfa;">← Volver al Bloque 00</a>
+      <div class="block-tag" style="background:#7c3aed; color:#fff;">🎮 Mini Juego</div>
+      <h1 style="color:#fff;">¿Clase o <span style="color:#a78bfa;">Objeto</span>?</h1>
+      <p class="block-desc" style="color:#c4b5fd;">
+        Clasifica cada concepto como <strong>Clase</strong> o <strong>Objeto</strong>. ¡10 rondas, cuenta el tiempo!
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+    <div id="game-container" style="max-width:640px; margin:0 auto;">
+
+      <!-- PANTALLA INICIO -->
+      <div id="screen-start">
+        <div class="concept-card teal" style="text-align:center; padding:2.5rem;">
+          <div style="font-size:3rem; margin-bottom:1rem;">🎮</div>
+          <h2 style="margin-bottom:0.75rem;">Clase vs Objeto</h2>
+          <p style="margin-bottom:1.5rem; color:#555;">
+            Verás una descripción y deberás decidir si es una <strong>Clase</strong> (el molde) o un <strong>Objeto</strong> (la instancia). 10 rondas, ¡lo más rápido posible!
+          </p>
+          <div style="display:flex; gap:1rem; justify-content:center; margin-bottom:1.5rem;">
+            <div style="background:#f0fdf4; border-radius:8px; padding:1rem 1.5rem; text-align:center;">
+              <div style="font-size:1.5rem;">📐</div>
+              <div style="font-weight:700; color:#059669;">Clase</div>
+              <div style="font-size:0.8rem; color:#777;">El molde / plantilla</div>
+            </div>
+            <div style="background:#eff6ff; border-radius:8px; padding:1rem 1.5rem; text-align:center;">
+              <div style="font-size:1.5rem;">🍪</div>
+              <div style="font-weight:700; color:#2563eb;">Objeto</div>
+              <div style="font-size:0.8rem; color:#777;">La instancia concreta</div>
+            </div>
+          </div>
+          <button onclick="startGame()" style="background:#7c3aed; color:#fff; border:none; padding:0.9rem 2.5rem; border-radius:10px; font-size:1.1rem; font-weight:700; cursor:pointer;">
+            ¡Comenzar! 🚀
+          </button>
+        </div>
+      </div>
+
+      <!-- PANTALLA JUEGO -->
+      <div id="screen-game" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <div style="font-weight:700; color:#7c3aed;">Ronda <span id="round-num">1</span>/10</div>
+          <div id="score-display" style="background:#7c3aed; color:#fff; padding:0.4rem 1rem; border-radius:20px; font-weight:700;">⭐ 0</div>
+          <div id="timer-display" style="font-weight:700; color:#dc2626;">⏱ <span id="timer">0.0</span>s</div>
+        </div>
+
+        <div style="background:#f8f9ff; border:2px solid #e5e7eb; border-radius:16px; padding:2rem; margin-bottom:1.5rem; min-height:140px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; transition:all 0.3s;" id="question-card">
+          <div id="question-emoji" style="font-size:2.5rem; margin-bottom:0.75rem;">🤔</div>
+          <div id="question-text" style="font-size:1.2rem; font-weight:600; color:#1e293b; line-height:1.5;"></div>
+        </div>
+
+        <div id="feedback" style="min-height:2rem; text-align:center; font-weight:700; font-size:1rem; margin-bottom:1rem; transition:all 0.3s;"></div>
+
+        <div style="display:flex; gap:1rem;">
+          <button onclick="answer('clase')" id="btn-clase"
+            style="flex:1; padding:1.1rem; background:#059669; color:#fff; border:none; border-radius:12px; font-size:1.1rem; font-weight:700; cursor:pointer; transition:all 0.2s;"
+            onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            📐 Clase
+          </button>
+          <button onclick="answer('objeto')" id="btn-objeto"
+            style="flex:1; padding:1.1rem; background:#2563eb; color:#fff; border:none; border-radius:12px; font-size:1.1rem; font-weight:700; cursor:pointer; transition:all 0.2s;"
+            onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            🍪 Objeto
+          </button>
+        </div>
+      </div>
+
+      <!-- PANTALLA FIN -->
+      <div id="screen-end" style="display:none;">
+        <div class="concept-card teal" style="text-align:center; padding:2.5rem;">
+          <div id="end-emoji" style="font-size:3.5rem; margin-bottom:1rem;"></div>
+          <h2 id="end-title" style="margin-bottom:0.5rem;"></h2>
+          <div style="font-size:1.1rem; color:#555; margin-bottom:0.5rem;">Puntaje: <strong id="end-score"></strong>/10</div>
+          <div style="font-size:1rem; color:#777; margin-bottom:1.5rem;">Tiempo: <strong id="end-time"></strong>s</div>
+          <div id="end-message" style="background:#f1f5f9; border-radius:10px; padding:1rem; margin-bottom:1.5rem; color:#334155; font-size:0.95rem; line-height:1.6;"></div>
+          <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <button onclick="startGame()" style="background:#7c3aed; color:#fff; border:none; padding:0.8rem 2rem; border-radius:10px; font-weight:700; cursor:pointer;">
+              🔄 Jugar de nuevo
+            </button>
+            <a href="/blocks/block_0" style="background:#f1f5f9; color:#334155; text-decoration:none; padding:0.8rem 2rem; border-radius:10px; font-weight:700;">
+              📖 Volver al bloque
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { text: 'El plano de una casa — define habitaciones, medidas y distribución', emoji: '🏠', answer: 'clase' },
+  { text: 'La casa en Av. Amazonas 342, pintada de azul, con 3 dormitorios', emoji: '🏡', answer: 'objeto' },
+  { text: 'La receta de una torta de chocolate — ingredientes y pasos', emoji: '📋', answer: 'clase' },
+  { text: 'La torta que Marlon horneó el domingo pasado', emoji: '🎂', answer: 'objeto' },
+  { text: 'El molde para hacer galletas con forma de estrella', emoji: '⭐', answer: 'clase' },
+  { text: 'La galleta con chispas de chocolate que está en la bandeja', emoji: '🍪', answer: 'objeto' },
+  { text: 'La definición de la clase Person con nombre y edad en Python', emoji: '💻', answer: 'clase' },
+  { text: 'person1 = Person("Marlon", 20) — variable con datos reales', emoji: '🧑', answer: 'objeto' },
+  { text: 'El diseño del uniforme del colegio — color, tela, talla', emoji: '👔', answer: 'clase' },
+  { text: 'El uniforme azul de Nicole con su nombre bordado', emoji: '🎒', answer: 'objeto' },
+  { text: 'La plantilla de un contrato laboral vacío', emoji: '📄', answer: 'clase' },
+  { text: 'El contrato firmado de Damara el 15 de marzo', emoji: '✍️', answer: 'objeto' },
+];
+
+let current = 0, score = 0, answered = false, timerInterval, startTime, shuffled = [];
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5).slice(0, 10);
+}
+
+function startGame() {
+  shuffled = shuffle(questions);
+  current = 0; score = 0; answered = false;
+  document.getElementById('screen-start').style.display = 'none';
+  document.getElementById('screen-end').style.display = 'none';
+  document.getElementById('screen-game').style.display = 'block';
+  startTime = Date.now();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    document.getElementById('timer').textContent = ((Date.now() - startTime) / 1000).toFixed(1);
+  }, 100);
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = shuffled[current];
+  document.getElementById('question-emoji').textContent = q.emoji;
+  document.getElementById('question-text').textContent = q.text;
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('round-num').textContent = current + 1;
+  document.getElementById('score-display').textContent = '⭐ ' + score;
+  document.getElementById('question-card').style.borderColor = '#e5e7eb';
+  document.getElementById('btn-clase').disabled = false;
+  document.getElementById('btn-objeto').disabled = false;
+}
+
+function answer(choice) {
+  if (answered) return;
+  answered = true;
+  const q = shuffled[current];
+  const correct = choice === q.answer;
+  const fb = document.getElementById('feedback');
+  const card = document.getElementById('question-card');
+
+  document.getElementById('btn-clase').disabled = true;
+  document.getElementById('btn-objeto').disabled = true;
+
+  if (correct) {
+    score++;
+    fb.textContent = '✅ ¡Correcto!';
+    fb.style.color = '#059669';
+    card.style.borderColor = '#059669';
+    card.style.background = '#f0fdf4';
+  } else {
+    fb.textContent = '❌ Era ' + (q.answer === 'clase' ? '📐 Clase' : '🍪 Objeto');
+    fb.style.color = '#dc2626';
+    card.style.borderColor = '#dc2626';
+    card.style.background = '#fff5f5';
+  }
+
+  document.getElementById('score-display').textContent = '⭐ ' + score;
+
+  setTimeout(() => {
+    current++;
+    if (current < 10) {
+      card.style.background = '#f8f9ff';
+      loadQuestion();
+    } else {
+      endGame();
+    }
+  }, 900);
+}
+
+function endGame() {
+  clearInterval(timerInterval);
+  const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+  document.getElementById('screen-game').style.display = 'none';
+  document.getElementById('screen-end').style.display = 'block';
+  document.getElementById('end-score').textContent = score;
+  document.getElementById('end-time').textContent = elapsed;
+
+  let emoji, title, msg;
+  if (score === 10) {
+    emoji = '🏆'; title = '¡Perfecto!';
+    msg = 'Dominas la diferencia entre Clase y Objeto. Recuerda: la Clase es el molde, el Objeto es la instancia con datos reales en memoria.';
+  } else if (score >= 7) {
+    emoji = '😎'; title = '¡Muy bien!';
+    msg = 'Buen manejo del concepto. Repasa los casos que fallaste: generalmente confundimos una plantilla genérica (clase) con algo concreto y específico (objeto).';
+  } else if (score >= 4) {
+    emoji = '💪'; title = '¡Sigue practicando!';
+    msg = 'Pista clave: si puedes decir "este/esta específico/a", es un objeto. Si define la estructura en general, es una clase.';
+  } else {
+    emoji = '📖'; title = 'Repasa el concepto';
+    msg = 'Vuelve al bloque y re-lee la analogía del molde y las galletas. Clase = molde (existe una vez en código). Objeto = galleta (instancia con datos propios).';
+  }
+  document.getElementById('end-emoji').textContent = emoji;
+  document.getElementById('end-title').textContent = title;
+  document.getElementById('end-message').textContent = msg;
+}
+</script>
+{% endblock %}

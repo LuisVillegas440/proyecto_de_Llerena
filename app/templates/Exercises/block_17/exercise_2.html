@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_17" class="back-link">← Bloque 17</a>
+      <div class="block-tag">Bloque 17 · Ejercicio 2</div>
+      <h1>Export Mixin</h1>
+      <p class="block-desc">Mixin para exportar datos en JSON y CSV.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Usa ExportMixin para mostrar datos de usuarios en JSON y CSV.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_17.py</span>
+        </div>
+        <pre class="code-body">class ExportMixin:
+    def export_json(self, data):
+        return json.dumps(data, indent=2)
+    def export_csv(self, data):
+        headers = ",".join(data[0].keys())
+        rows = [",".join(str(v) for v in row.values()) for row in data]
+        return "\n".join([headers]+rows)
+
+class Report(ExportMixin):
+    def __init__(self, data): self.data = data
+
+users = [{"Name":"Marlon","Email":"m@mail.com","Age":20},
+         {"Name":"Nicole","Email":"n@mail.com","Age":22}]
+return users</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if usuarios is defined %}<div class="result-grid">{% for u in usuarios %}<div class="result-card"><div class="result-body">{% for k,v in u.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endfor %}</div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_17/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_17/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

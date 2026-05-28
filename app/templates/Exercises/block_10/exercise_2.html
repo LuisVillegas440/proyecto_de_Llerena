@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_10" class="back-link">← Bloque 10</a>
+      <div class="block-tag">Bloque 10 · Ejercicio 2</div>
+      <h1>Iterar con items()</h1>
+      <p class="block-desc">Recorre claves y valores del diccionario.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Itera sobre los items del dict e imprime cada clave y valor.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_10.py</span>
+        </div>
+        <pre class="code-body">student = {"name":"Nicole","career":"Software","semester":3}
+result = []
+for key, value in student.items():
+    result.append(f"{key}: {value}")
+return result</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for item in resultado %}<p>{{ item }}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_10/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_10/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

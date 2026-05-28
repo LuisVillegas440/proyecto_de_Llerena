@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_18" class="back-link">← Volver al Bloque 20</a>
+      <div class="block-tag">Bloque 20 · Ejercicio 5</div>
+      <h1>Property con <span class="accent">Producto</span></h1>
+      <p class="block-desc">Usa <code>@property</code> para controlar la lectura y escritura del precio con validación.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span>
+        <p>Crea <strong>Producto</strong> con <code>__precio</code> privado. Usa <code>@property</code> como getter y <code>@precio.setter</code> que rechace valores negativos.</p>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🔑</div>
+          <h3>@property (getter)</h3>
+          <p><code>@property</code> permite leer <code>producto.precio</code> como si fuera un atributo normal, pero internamente ejecuta un método. Se puede agregar lógica sin cambiar la interfaz.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">✏️</div>
+          <h3>@setter con validación</h3>
+          <p><code>@precio.setter</code> intercepta la asignación <code>producto.precio = valor</code> y valida antes de guardar. Si el valor es negativo lanza <code>ValueError</code>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Código</div>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block18_exercise_extra.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">class</span> <span class="cn">Producto</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre):
+        <span class="self">self</span>.nombre    = nombre
+        <span class="self">self</span>.__precio  = <span class="num">0</span>
+
+    @property
+    <span class="kw">def</span> <span class="fn">precio</span>(<span class="self">self</span>):          <span class="cm"># getter</span>
+        <span class="kw">return</span> <span class="self">self</span>.__precio
+
+    @precio.setter
+    <span class="kw">def</span> <span class="fn">precio</span>(<span class="self">self</span>, valor):    <span class="cm"># setter con validación</span>
+        <span class="kw">if</span> valor < <span class="num">0</span>:
+            <span class="kw">raise</span> ValueError(<span class="str">"Price cannot be negative"</span>)
+        <span class="self">self</span>.__precio = valor
+
+producto = <span class="cn">Producto</span>(<span class="str">"Laptop"</span>)
+producto.precio = <span class="num">900</span>          <span class="cm"># usa el setter</span>
+<span class="fn">print</span>(producto.precio)        <span class="cm"># 900 — usa el getter</span>
+
+producto.precio = <span class="num">-10</span>         <span class="cm"># ValueError!</span></pre>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>{{ resultado.concept }}</h2>
+      <div class="result-grid">
+        <div class="result-card">
+          <span class="result-num">🛒</span>
+          <div>
+            <h3>{{ resultado.product }}</h3>
+            <p>precio válido: <strong>${{ resultado.price }}</strong></p>
+          </div>
+        </div>
+        <div class="result-card" style="border-left: 4px solid #dc2626;">
+          <span class="result-num">⚠️</span>
+          <div>
+            <h3>precio = {{ resultado.invalid_price }}</h3>
+            <p style="color:#dc2626;"><strong>{{ resultado.error }}</strong></p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        {% for exp in resultado.explanation %}
+        <div class="idea-box" style="margin-bottom:0.75rem;"><p>{{ exp }}</p></div>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_18/exercise_4" class="back-link">← Ejercicio 4</a>
+      <a href="/Exercises/block_18/exercise_6" class="block-nav-next">Ejercicio 6 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

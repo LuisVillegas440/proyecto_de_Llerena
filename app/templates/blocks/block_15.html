@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 15</div>
+      <h1>Funciones de Orden Superior</h1>
+      <p class="block-desc">
+        Aprende map, filter, reduce y las funciones lambda de Python.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué son las funciones de orden superior?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">🔄</div>
+          <h3>Funciones como argumentos</h3>
+          <p>
+            Las funciones de orden superior reciben otras funciones
+            como parámetros o retornan funciones como resultado.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">⚡</div>
+          <h3>map, filter y reduce</h3>
+          <p>
+            Permiten transformar, filtrar y combinar elementos
+            de manera más elegante y funcional.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Funciones funcionales en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">higher_order.py</span>
+        </div>
+
+        <pre class="code-body">numeros = [<span class='num'>1</span>, <span class='num'>2</span>, <span class='num'>3</span>, <span class='num'>4</span>, <span class='num'>5</span>]
+
+<span class='cm'># map: duplicar cada número</span>
+dobles = <span class='fn'>list</span>(
+    <span class='fn'>map</span>(<span class='kw'>lambda</span> x: x * <span class='num'>2</span>, numeros)
+)
+
+<span class='cm'># filter: solo pares</span>
+pares = <span class='fn'>list</span>(
+    <span class='fn'>filter</span>(<span class='kw'>lambda</span> x: x % <span class='num'>2</span> == <span class='num'>0</span>, numeros)
+)
+
+<span class='cm'># reduce: suma total</span>
+<span class='kw'>from</span> functools <span class='kw'>import</span> reduce
+
+total = <span class='fn'>reduce</span>(
+    <span class='kw'>lambda</span> a, b: a + b,
+    numeros
+)
+
+<span class='cm'># 15</span></pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p><code>map()</code> transforma cada elemento de una colección</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p><code>filter()</code> selecciona elementos según una condición</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p><code>lambda</code> permite crear funciones anónimas en una sola línea</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_15/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Usando map()</h3>
+          <p>Transforma una lista de números multiplicando cada elemento.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_15/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Filtrar elementos</h3>
+          <p>Utiliza filter() para obtener únicamente números pares.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_15/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Reduce y lambda</h3>
+          <p>Combina elementos de una lista usando reduce() y funciones lambda.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_15" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>map / filter / reduce</h3>
+            <p>¿Qué retorna map(), filter() o reduce() con esos valores?</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_14" class="back-link">← Bloque 14</a>
+      <a href="/blocks/block_16" class="block-nav-next">Bloque 16 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

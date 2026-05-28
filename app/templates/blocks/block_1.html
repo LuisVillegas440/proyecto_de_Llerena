@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-page">
+
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 1</div>
+      <h1>El Constructor <span class="accent">__init__</span></h1>
+      <p class="block-desc">
+        El constructor es el método especial que se ejecuta automáticamente al crear un objeto.
+        Aprenderás a inicializar atributos, validar datos, usar parámetros por defecto y crear
+        constructores alternativos con @classmethod.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué es el constructor?</h2>
+      <p>El constructor <strong>__init__</strong> se ejecuta automáticamente cuando se crea un objeto. Su propósito es inicializar el objeto con sus datos iniciales. No hay que llamarlo manualmente.</p>
+
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">⚙️</div>
+          <h3>__init__</h3>
+          <p>Método especial que inicializa el objeto. Se ejecuta al instanciar la clase con <code>MiClase()</code>.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🔗</div>
+          <h3>self</h3>
+          <p>Representa al objeto actual. Permite guardar atributos dentro de ese objeto específico.</p>
+        </div>
+      </div>
+
+      <div class="idea-box">
+        <span class="idea-label">Idea central</span>
+        <p>__init__ prepara el objeto dejándolo listo con sus datos iniciales</p>
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplos de código</div>
+      <h2>Constructor básico y con validación</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">constructor.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># Constructor básico</span>
+<span class="kw">class</span> <span class="cn">Cliente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, id_cliente, nombre):
+        <span class="self">self</span>.id_cliente = id_cliente
+        <span class="self">self</span>.nombre     = nombre
+
+cli1 = <span class="cn">Cliente</span>(<span class="num">1</span>, <span class="str">"Daniel"</span>)
+cli2 = <span class="cn">Cliente</span>(<span class="num">2</span>, <span class="str">"Ana"</span>)
+
+<span class="cm"># Constructor con validación</span>
+<span class="kw">class</span> <span class="cn">Producto</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, precio):
+        <span class="kw">if</span> precio &lt; <span class="num">0</span>:
+            <span class="kw">raise</span> <span class="cn">ValueError</span>(<span class="str">"Precio no puede ser negativo"</span>)
+        <span class="self">self</span>.nombre = nombre
+        <span class="self">self</span>.precio = precio
+
+<span class="cm"># Parámetros por defecto</span>
+<span class="kw">class</span> <span class="cn">Cliente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, estado=<span class="str">"activo"</span>):
+        <span class="self">self</span>.nombre = nombre
+        <span class="self">self</span>.estado = estado
+
+<span class="cm"># @classmethod — constructor alternativo</span>
+<span class="kw">class</span> <span class="cn">Cliente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, id_cliente, nombre):
+        <span class="self">self</span>.id_cliente = id_cliente
+        <span class="self">self</span>.nombre     = nombre
+
+    <span class="kw">@classmethod</span>
+    <span class="kw">def</span> <span class="fn">desde_diccionario</span>(cls, datos):
+        <span class="kw">return</span> cls(datos[<span class="str">"id_cliente"</span>], datos[<span class="str">"nombre"</span>])</pre>
+      </div>
+
+      <div class="code-notes">
+        <div class="note"><span class="note-dot teal"></span><p><strong>__init__</strong> se ejecuta automáticamente — no retorna valores</p></div>
+        <div class="note"><span class="note-dot blue"></span><p><strong>self</strong> guarda atributos dentro del objeto específico</p></div>
+        <div class="note"><span class="note-dot purple"></span><p><strong>@classmethod</strong> permite crear constructores alternativos</p></div>
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="section-label">💡 Puntos clave</div>
+      <h2>Lo que debes recordar</h2>
+      <div class="why-grid">
+        <div class="why-card"><span class="why-num">01</span><h3>Automático</h3><p>Se ejecuta solo al crear el objeto — no hay que llamarlo.</p></div>
+        <div class="why-card"><span class="why-num">02</span><h3>Sin return</h3><p>__init__ no retorna valores — solo inicializa atributos.</p></div>
+        <div class="why-card"><span class="why-num">03</span><h3>Validación</h3><p>Puede validar datos antes de guardarlos con raise ValueError.</p></div>
+        <div class="why-card"><span class="why-num">04</span><h3>Defaults</h3><p>Acepta parámetros por defecto: def __init__(self, estado="activo")</p></div>
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_1/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Clase Producto</h3>
+          <p>Crea la clase Producto con código, nombre y precio. Instancia 2 productos.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_1/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Validación de precio</h3>
+          <p>Agrega validación para que el precio no sea negativo con ValueError.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_1/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Clase Estudiante</h3>
+          <p>Crea Estudiante con nombre y notas=None. Si no hay notas, inicia lista vacía.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_1/exercise_4" class="exercise-card">
+          <div class="exercise-num">Ejercicio 4</div>
+          <h3>@classmethod</h3>
+          <p>Agrega un @classmethod desde_diccionario que cree un Estudiante desde un dict.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_1" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Constructor Maestro</h3>
+            <p>Lee el __init__ y adivina el valor del atributo al crear el objeto.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_0" class="back-link">← Bloque 0</a>
+      <a href="/blocks/block_2" class="block-nav-next">Bloque 02 →</a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

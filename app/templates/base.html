@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende POO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="/" class="nav-logo">Aprende<span>POO</span></a>
+    </div>
+    <div class="nav-links">
+      <a href="/">Inicio</a>
+      <a href="/acerca">Acerca</a>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <!-- Jirafa de Python -->
+      <div class="sidebar-mascot">
+        <img src="{{ url_for('static', filename='img/jirafa python.png') }}" alt="Jirafa Python">
+      </div>
+
+      <!-- Enlace Inicio -->
+      <a href="/" class="sb-inicio-link">
+        <span class="sb-inicio-icon">🏠</span> Inicio
+      </a>
+
+      <div class="sidebar-header">
+        <p class="sidebar-title">Bloques del curso</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        {% set bloques = [
+          ("00", "Introducción a la POO",       "block_0",  3, "/blocks/block_0"),
+          ("01", "El Constructor __init__",      "block_1",  4, "/blocks/block_1"),
+          ("02", "Variables y Tipos de Datos",   "block_2",  3, "/blocks/block_2"),
+          ("03", "Operadores",                   "block_3",  3, "/blocks/block_3"),
+          ("04", "Entrada y Salida",             "block_4",  3, "/blocks/block_4"),
+          ("05", "Condicionales",                "block_5",  3, "/blocks/block_5"),
+          ("06", "Bucles",                       "block_6",  3, "/blocks/block_6"),
+          ("07", "Funciones",                    "block_7",  3, "/blocks/block_7"),
+          ("08", "Listas",                       "block_8",  3, "/blocks/block_8"),
+          ("09", "Tuplas",                       "block_9",  3, "/blocks/block_9"),
+          ("10", "Diccionarios",                 "block_10", 3, "/blocks/block_10"),
+          ("11", "Conjuntos (set)",              "block_11", 3, "/blocks/block_11"),
+          ("12", "Excepciones",                  "block_12", 3, "/blocks/block_12"),
+          ("13", "Decoradores",                  "block_13", 3, "/blocks/block_13"),
+          ("14", "Unpacking",                    "block_14", 3, "/blocks/block_14"),
+          ("15", "Funciones de Orden Superior",  "block_15", 3, "/blocks/block_15"),
+          ("16", "Archivos y JSON",              "block_16", 3, "/blocks/block_16"),
+          ("17", "Mixins",                       "block_17", 3, "/blocks/block_17"),
+          ("18", "Principios de POO",            "block_19", 3, "/blocks/block_19"),
+          ("19", "Relaciones UML",               "block_20", 3, "/blocks/block_20"),
+          ("20", "Ejercicio extras",             "block_18", 6, "/blocks/block_18"),
+        ] %}
+        {% for num, titulo, key, n_exercises, url in bloques %}
+        <div class="sidebar-block" id="sb-{{ key }}">
+          <button class="sidebar-block-btn" onclick="toggleBlock('{{ key }}')">
+            <span class="sb-num">{{ num }}</span>
+            <span class="sb-title">{{ titulo }}</span>
+            <span class="sb-arrow">›</span>
+          </button>
+          <div class="sidebar-block-items" id="items-{{ key }}">
+            <a href="{{ url }}" class="sb-item sb-item-block">
+              <span class="sb-item-icon">📄</span> Bloque
+            </a>
+            {% for i in range(1, n_exercises + 1) %}
+            <a href="/Exercises/{{ key }}/exercise_{{ i }}" class="sb-item">
+              <span class="sb-item-icon">✏️</span> Ejercicio {{ i }}
+            </a>
+            {% endfor %}
+            <a href="/Games/game_{{ key|replace('block_','') }}" class="sb-item sb-item-game">
+              <span class="sb-item-icon">🎮</span> Mini Juego
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+
+        <!-- Bloque 21 — solo Ejercicio 1, sin Bloque ni Mini Juego -->
+        <div class="sidebar-block" id="sb-block_21">
+          <button class="sidebar-block-btn" onclick="toggleBlock('block_21')">
+            <span class="sb-num">21</span>
+            <span class="sb-title">Componete Práctico</span>
+            <span class="sb-arrow">›</span>
+          </button>
+          <div class="sidebar-block-items" id="items-block_21">
+            <a href="/Exercises/block_21/exercise_1" class="sb-item">
+              <span class="sb-item-icon"></span> Ejercicio 1
+            </a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <main class="main-content" id="mainContent">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggle  = document.getElementById('sidebarToggle');
+    const overlay = document.getElementById('sidebarOverlay');
+    const main    = document.getElementById('mainContent');
+    let isOpen = window.innerWidth > 900;
+    applyState();
+    toggle.addEventListener('click', () => { isOpen = !isOpen; applyState(); });
+    function closeSidebar() { isOpen = false; applyState(); }
+    function applyState() {
+      sidebar.classList.toggle('sidebar-open', isOpen);
+      sidebar.classList.toggle('sidebar-closed', !isOpen);
+      main.classList.toggle('main-shifted', isOpen);
+      overlay.classList.toggle('overlay-visible', isOpen && window.innerWidth <= 900);
+      toggle.classList.toggle('toggle-active', isOpen);
+    }
+    function highlightActive() {
+      const path = window.location.pathname;
+      document.querySelectorAll('.sb-item, .sb-inicio-link').forEach(a => {
+        a.classList.remove('sb-item-active');
+        if (a.getAttribute('href') === path) {
+          a.classList.add('sb-item-active');
+          const items = a.closest('.sidebar-block-items');
+          if (items) { items.classList.add('items-open'); items.previousElementSibling.classList.add('btn-active'); }
+        }
+      });
+    }
+    function toggleBlock(key) {
+      const items = document.getElementById('items-' + key);
+      items.classList.toggle('items-open');
+      items.previousElementSibling.classList.toggle('btn-active');
+    }
+    highlightActive();
+  </script>
+  <script>
+  /* ── Python Syntax Highlighter ── */
+  (function() {
+    function escapeHtml(t) {
+      return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function highlightPython(code) {
+      return code.split('\n').map(highlightLine).join('\n');
+    }
+
+    function highlightLine(raw) {
+      let i = 0, out = '';
+      while (i < raw.length) {
+        /* Comentario */
+        if (raw[i] === '#') {
+          out += '<span class="cm">' + escapeHtml(raw.slice(i)) + '</span>';
+          break;
+        }
+        /* String */
+        if (raw[i] === '"' || raw[i] === "'") {
+          const q = raw[i]; let j = i + 1;
+          while (j < raw.length && raw[j] !== q) { if (raw[j] === '\\') j++; j++; }
+          j++;
+          out += '<span class="str">' + escapeHtml(raw.slice(i,j)) + '</span>';
+          i = j; continue;
+        }
+        /* Word token */
+        if (/[a-zA-Z_]/.test(raw[i])) {
+          let j = i;
+          while (j < raw.length && /[a-zA-Z0-9_]/.test(raw[j])) j++;
+          const word = raw.slice(i, j);
+          const KW = 'class,def,return,if,elif,else,for,while,in,not,and,or,is,import,from,as,try,except,finally,raise,with,pass,break,continue,lambda,yield,del,global,nonlocal'.split(',');
+          const BI = 'None,True,False,print,len,range,type,int,float,str,list,dict,set,tuple,bool,input,open,super,isinstance,hasattr,getattr,setattr,enumerate,zip,map,filter,sorted,reversed,min,max,sum,abs,round'.split(',');
+          if (word === 'self' || word === 'cls') {
+            out += '<span class="self">' + word + '</span>';
+          } else if (KW.includes(word)) {
+            out += '<span class="kw">' + word + '</span>';
+          } else if (BI.includes(word)) {
+            out += '<span class="bi">' + word + '</span>';
+          } else if (out.trimEnd().endsWith('class</span>')) {
+            out += '<span class="cn">' + word + '</span>';
+          } else if (out.trimEnd().endsWith('def</span>')) {
+            out += '<span class="fn">' + word + '</span>';
+          } else {
+            out += escapeHtml(word);
+          }
+          i = j; continue;
+        }
+        /* Number */
+        if (/[0-9]/.test(raw[i])) {
+          let j = i;
+          while (j < raw.length && /[0-9._]/.test(raw[j])) j++;
+          out += '<span class="num">' + escapeHtml(raw.slice(i,j)) + '</span>';
+          i = j; continue;
+        }
+        /* Operators */
+        if (/[=+\-*\/<>!%&|^~]/.test(raw[i])) {
+          out += '<span class="op">' + escapeHtml(raw[i]) + '</span>';
+          i++; continue;
+        }
+        out += escapeHtml(raw[i]);
+        i++;
+      }
+      return out;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.code-body').forEach(function(pre) {
+        if (pre.querySelector('span')) return;
+        pre.innerHTML = highlightPython(pre.textContent);
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>

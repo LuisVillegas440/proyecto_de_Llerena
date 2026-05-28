@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-page">
+
+  <!-- HEADER -->
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_0" class="back-link">← Volver al Bloque 00</a>
+      <div class="block-tag">Bloque 0· Ejercicio 2</div>
+      <h1>Crear <span class="accent">objetos</span></h1>
+      <p class="block-desc">
+        Practica instanciando objetos a partir de una clase. Cada objeto es independiente
+        y tiene sus propios valores aunque vengan del mismo molde.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <!-- ENUNCIADO -->
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box">
+        <span class="idea-label">Ejercicio</span>
+        <p>Crea la clase Persona con nombre y edad. Instancia 3 objetos diferentes.</p>
+      </div>
+      <br>
+      <p>
+        Cada objeto debe tener su propio nombre y edad. Todos comparten la misma
+        clase <strong>Persona</strong>, pero son instancias independientes.
+      </p>
+    </section>
+
+    <!-- CONCEPTO CLAVE -->
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <h2>Una clase, múltiples objetos</h2>
+      <p>
+        La clase es el molde. Puedes crear tantos objetos como necesites a partir de él.
+        Cada objeto tiene sus propios atributos — cambiar uno no afecta a los demás.
+      </p>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">concepto.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># La clase es el molde</span>
+<span class="kw">class</span> <span class="cn">Persona</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, name, age):
+        <span class="self">self</span>.name = name
+        <span class="self">self</span>.age  = age
+
+<span class="cm"># Los objetos son instancias independientes</span>
+p1 = <span class="cn">Persona</span>(<span class="str">"Marlon"</span>, <span class="num">20</span>)
+p2 = <span class="cn">Persona</span>(<span class="str">"Damara"</span>, <span class="num">19</span>)
+p3 = <span class="cn">Persona</span>(<span class="str">"Rosa"</span>,   <span class="num">22</span>)
+
+<span class="cm"># Cada uno tiene sus propios datos</span>
+<span class="fn">print</span>(p1.name)  <span class="cm"># Marlon</span>
+<span class="fn">print</span>(p2.name)  <span class="cm"># Damara</span></pre>
+      </div>
+    </section>
+
+    <!-- RESULTADO -->
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Los 3 objetos creados</h2>
+      <p>Así quedaron los objetos instanciados a partir de la clase Persona:</p>
+
+      <div class="persons-grid">
+        {% for persona in personas %}
+        <div class="person-card">
+          <div class="person-avatar">
+            {{ persona.name[0] }}
+          </div>
+          <div class="person-info">
+            <h3>{{ persona.name }}</h3>
+            <p>{{ persona.age }} años</p>
+          </div>
+          <div class="person-tag">Objeto {{ loop.index }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="code-notes" style="margin-top:1.5rem">
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>Los 3 son instancias de la misma clase <strong>Persona</strong></p>
+        </div>
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>Cada uno tiene sus propios valores de <strong>name</strong> y <strong>age</strong></p>
+        </div>
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>Cambiar <strong>persona1.name</strong> no afecta a persona2 ni persona3</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN EJERCICIOS -->
+    <div class="block-nav">
+      <a href="/Exercises/block_0/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_0/exercise_3" class="block-nav-next">
+        Ejercicio 3 — Clase vs Objeto →
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

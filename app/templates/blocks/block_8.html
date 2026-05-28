@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 08</div>
+      <h1>Listas</h1>
+      <p class="block-desc">Aprende a usar listas: la estructura de datos más versátil de Python.</p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué es una lista?</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">📋</div>
+          <h3>Listas</h3>
+          <p>
+            Una lista es una colección ordenada y mutable de elementos.
+            Se crea usando corchetes <code>[]</code> y permite almacenar múltiples valores.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">🔢</div>
+          <h3>Índices y métodos</h3>
+          <p>
+            Puedes acceder a elementos usando índices, agregar datos con
+            <code>append()</code>, eliminar con <code>remove()</code> y recorrerlas con <code>for</code>.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Listas en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">listas.py</span>
+        </div>
+
+        <pre class="code-body">frutas = [<span class='str'>'manzana'</span>, <span class='str'>'pera'</span>, <span class='str'>'uva'</span>]
+
+frutas.append(<span class='str'>'kiwi'</span>)
+
+<span class='fn'>print</span>(frutas[<span class='num'>0</span>])   <span class='cm'># manzana</span>
+<span class='fn'>print</span>(<span class='fn'>len</span>(frutas))  <span class='cm'># 4</span>
+
+<span class='kw'>for</span> f <span class='kw'>in</span> frutas:
+    <span class='fn'>print</span>(f)</pre>
+      </div>
+
+      <div class="code-notes">
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>Las listas permiten almacenar diferentes tipos de datos en una sola estructura</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>El índice comienza desde <strong>0</strong> — el primer elemento siempre está en la posición 0</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p><code>append()</code> agrega un nuevo elemento al final de la lista</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_8/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Crear listas</h3>
+          <p>Declara una lista con varios elementos e imprímela en pantalla.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_8/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Índices y slicing</h3>
+          <p>Accede al primer, último y varios elementos usando slicing.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_8/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Recorrer listas</h3>
+          <p>Usa un ciclo for para imprimir todos los elementos de una lista.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_8" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>Operaciones con Listas</h3>
+            <p>Determina el estado de la lista después de cada operación.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_7" class="back-link">← Bloque 07</a>
+      <a href="/blocks/block_9" class="block-nav-next">Bloque 09 →</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

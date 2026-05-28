@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_14" class="back-link">← Bloque 14</a>
+      <div class="block-tag">Bloque 14 · Ejercicio 3</div>
+      <h1>Combinar diccionarios</h1>
+      <p class="block-desc">Usa ** para fusionar dos diccionarios.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Combina dos diccionarios usando ** sin sobrescribir el original.</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_14.py</span>
+        </div>
+        <pre class="code-body">dict_1   = {"name": "Marlon"}
+dict_2   = {"age": 20}
+combined = {**dict_1, **dict_2}  # {"name":"Marlon","age":20}
+# dict_1 y dict_2 no se modifican</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;">{% for k,v in resultado.items() %}<p><strong>{{k}}:</strong> {{v}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_14/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_14" class="block-nav-next">Volver al Bloque 14 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

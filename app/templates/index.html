@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Material educativo · Python 3</div>
+  <h1 class="hero-title">Aprende <span class="accent">POO</span></h1>
+  <p class="hero-sub">Programación Orientada a Objetos en Python, desde cero hasta conceptos avanzados. 20 bloques temáticos, ejercicios prácticos y ejemplos reales con Flask.</p>
+  <div class="hero-actions">
+    <a href="/blocks/block_0" class="btn-primary">Empezar desde el inicio →</a>
+    <a href="/acerca" class="btn-ghost">Acerca del proyecto</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">20</span><span class="stat-label">Bloques</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span class="stat-num">60+</span><span class="stat-label">Ejercicios</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Práctico</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span class="stat-num">0</span><span class="stat-label">Req. previos</span></div>
+  </div>
+</section>
+
+<!-- CÓDIGO DEMO + RAZONES -->
+<section class="home-code-section">
+  <div class="code-card">
+    <div class="code-header">
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+      <span class="code-filename">ejemplo.py</span>
+    </div>
+    <pre class="code-body"><span class="kw">class</span> <span class="cn">Persona</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, edad):
+        <span class="self">self</span>.nombre = nombre
+        <span class="self">self</span>.edad   = edad
+
+    <span class="kw">def</span> <span class="fn">saludar</span>(<span class="self">self</span>):
+        <span class="kw">return</span> <span class="str">f"Hola, soy {<span class="self">self</span>.nombre}"</span>
+
+<span class="cm"># Crear objetos</span>
+p = <span class="cn">Persona</span>(<span class="str">"Daniel"</span>, <span class="num">20</span>)
+<span class="fn">print</span>(p.saludar())  <span class="cm"># Hola, soy Daniel</span></pre>
+  </div>
+  <div class="code-info">
+    <h2>¿Por qué aprender POO?</h2>
+    <ul class="reasons">
+      <li><span class="reason-icon">⬡</span><div><strong>Organización</strong><p>Estructura programas grandes de forma clara y mantenible.</p></div></li>
+      <li><span class="reason-icon">⬡</span><div><strong>Reutilización</strong><p>Escribe una clase y úsala en múltiples partes del sistema.</p></div></li>
+      <li><span class="reason-icon">⬡</span><div><strong>Frameworks reales</strong><p>Django, Flask, Spring y .NET usan POO intensivamente.</p></div></li>
+      <li><span class="reason-icon">⬡</span><div><strong>Modelado real</strong><p>Representa entidades del mundo real directamente en código.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- QUÉ VAS A APRENDER -->
+<section class="learn-section">
+  <div class="learn-header">
+    <p class="section-tag-light">Contenido del curso</p>
+    <h2>¿Qué vas a aprender?</h2>
+    <p>El curso cubre desde los fundamentos de Python hasta los principios avanzados de POO, organizados en 4 etapas progresivas.</p>
+  </div>
+
+  <div class="learn-stages">
+
+    <!-- Etapa 1 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-num">Etapa 1</span>
+        <h3>Fundamentos de Python</h3>
+        <p>Bloques 00 – 07</p>
+      </div>
+      <div class="stage-code">
+        <div class="code-card mini">
+          <div class="code-header">
+            <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            <span class="code-filename">fundamentos.py</span>
+          </div>
+          <pre class="code-body"><span class="cm"># Variables y tipos</span>
+nombre: str  = <span class="str">"Python"</span>
+edad:   int  = <span class="num">30</span>
+activo: bool = <span class="kw">True</span>
+
+<span class="cm"># Condicionales</span>
+<span class="kw">if</span> edad >= <span class="num">18</span>:
+    <span class="fn">print</span>(<span class="str">"Mayor de edad"</span>)
+
+<span class="cm"># Bucles</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(i)
+
+<span class="cm"># Funciones</span>
+<span class="kw">def</span> <span class="fn">saludar</span>(nombre):
+    <span class="kw">return</span> <span class="str">f"Hola {nombre}"</span></pre>
+        </div>
+      </div>
+      <ul class="stage-topics">
+        <li>Clases y objetos — el molde y la instancia</li>
+        <li>Constructor __init__ y self</li>
+        <li>Variables: int, float, str, bool, None</li>
+        <li>Operadores: == vs is, precedencia</li>
+        <li>Condicionales: if / elif / else</li>
+        <li>Bucles: while, for, enumerate</li>
+        <li>Funciones: *args, **kwargs, lambda</li>
+      </ul>
+    </div>
+
+    <!-- Etapa 2 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-num">Etapa 2</span>
+        <h3>Estructuras de Datos</h3>
+        <p>Bloques 08 – 11</p>
+      </div>
+      <div class="stage-code">
+        <div class="code-card mini">
+          <div class="code-header">
+            <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            <span class="code-filename">estructuras.py</span>
+          </div>
+          <pre class="code-body"><span class="cm"># Lista</span>
+nums = [<span class="num">3</span>, <span class="num">1</span>, <span class="num">4</span>, <span class="num">1</span>, <span class="num">5</span>]
+nums.sort()  <span class="cm"># [1,1,3,4,5]</span>
+
+<span class="cm"># Tupla (inmutable)</span>
+punto = (<span class="num">10</span>, <span class="num">20</span>)
+x, y  = punto  <span class="cm"># unpacking</span>
+
+<span class="cm"># Diccionario</span>
+persona = {<span class="str">"nombre"</span>: <span class="str">"Ana"</span>, <span class="str">"edad"</span>: <span class="num">25</span>}
+<span class="fn">print</span>(persona.get(<span class="str">"telefono"</span>, <span class="str">"N/A"</span>))
+
+<span class="cm"># Set — sin duplicados</span>
+s = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">3</span>}
+<span class="fn">print</span>(s)  <span class="cm"># {1, 2, 3}</span></pre>
+        </div>
+      </div>
+      <ul class="stage-topics">
+        <li>Listas: métodos, sorted vs sort, .copy()</li>
+        <li>Tuplas: inmutabilidad y unpacking</li>
+        <li>Diccionarios: get(), comprehension, anidados</li>
+        <li>Sets: unión, intersección, diferencia</li>
+      </ul>
+    </div>
+
+    <!-- Etapa 3 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-num">Etapa 3</span>
+        <h3>Python Avanzado</h3>
+        <p>Bloques 12 – 17</p>
+      </div>
+      <div class="stage-code">
+        <div class="code-card mini">
+          <div class="code-header">
+            <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            <span class="code-filename">avanzado.py</span>
+          </div>
+          <pre class="code-body"><span class="cm"># Excepciones</span>
+<span class="kw">try</span>:
+    n = <span class="fn">int</span>(<span class="str">"abc"</span>)
+<span class="kw">except</span> <span class="cn">ValueError</span> <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="str">f"Error: {e}"</span>)
+
+<span class="cm"># Decorador</span>
+<span class="kw">def</span> <span class="fn">log</span>(func):
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args):
+        <span class="fn">print</span>(<span class="str">"Ejecutando..."</span>)
+        <span class="kw">return</span> func(*args)
+    <span class="kw">return</span> wrapper
+
+<span class="cm"># Funciones de orden superior</span>
+nums   = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>]
+pares  = <span class="fn">list</span>(<span class="fn">filter</span>(<span class="kw">lambda</span> x: x%<span class="num">2</span>==<span class="num">0</span>, nums))
+cuadrados = <span class="fn">list</span>(<span class="fn">map</span>(<span class="kw">lambda</span> x: x**<span class="num">2</span>, nums))</pre>
+        </div>
+      </div>
+      <ul class="stage-topics">
+        <li>Excepciones: try/except/finally, raise</li>
+        <li>Decoradores: funciones que modifican funciones</li>
+        <li>Unpacking: * y ** en listas y dicts</li>
+        <li>map(), filter(), reduce() con lambda</li>
+        <li>Archivos y JSON: leer y escribir</li>
+        <li>Mixins: herencia múltiple y MRO</li>
+      </ul>
+    </div>
+
+    <!-- Etapa 4 -->
+    <div class="stage-card">
+      <div class="stage-head">
+        <span class="stage-num">Etapa 4</span>
+        <h3>POO Avanzada</h3>
+        <p>Bloques 18 – 19</p>
+      </div>
+      <div class="stage-code">
+        <div class="code-card mini">
+          <div class="code-header">
+            <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            <span class="code-filename">poo_avanzada.py</span>
+          </div>
+          <pre class="code-body"><span class="cm"># Encapsulamiento</span>
+<span class="kw">class</span> <span class="cn">Cuenta</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>):
+        <span class="self">self</span>.__saldo = <span class="num">0</span>  <span class="cm"># privado</span>
+
+<span class="cm"># Herencia</span>
+<span class="kw">class</span> <span class="cn">Cliente</span>(<span class="cn">Persona</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre, correo):
+        <span class="fn">super</span>().__init__(nombre)
+        <span class="self">self</span>.correo = correo
+
+<span class="cm"># Clase abstracta</span>
+<span class="kw">from</span> abc <span class="kw">import</span> ABC, abstractmethod
+<span class="kw">class</span> <span class="cn">Figura</span>(<span class="cn">ABC</span>):
+    <span class="kw">@abstractmethod</span>
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="self">self</span>): <span class="kw">pass</span></pre>
+        </div>
+      </div>
+      <ul class="stage-topics">
+        <li>Abstracción: ocultar complejidad</li>
+        <li>Encapsulamiento: atributos privados __</li>
+        <li>Herencia: super() y reutilización</li>
+        <li>Polimorfismo: mismo método, diferente comportamiento</li>
+        <li>@property: getters y setters</li>
+        <li>Relaciones UML: asociación, agregación, composición</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>¿Listo para empezar?</h2>
+    <p>Comienza desde el Bloque 0 o usa la barra lateral para saltar al tema que necesitas.</p>
+    <a href="/blocks/block_0" class="btn-primary">Empezar desde el inicio →</a>
+  </div>
+</section>
+
+{% endblock %}

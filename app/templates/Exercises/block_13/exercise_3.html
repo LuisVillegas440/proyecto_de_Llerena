@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_13" class="back-link">← Bloque 13</a>
+      <div class="block-tag">Bloque 13 · Ejercicio 3</div>
+      <h1>@log en suma</h1>
+      <p class="block-desc">Analiza qué imprime @log def suma(a,b).</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span><p>Analiza: @log def suma(a,b). ¿Qué imprime suma(2,3)?</p></div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💻 Código de la solución</div>
+      <div class="ex-code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block_13.py</span>
+        </div>
+        <pre class="code-body">def log(func):
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        return {"log": f"Calling {func.__name__}...", "result": result}
+    return wrapper
+
+@log
+def sum_number(a, b):
+    return a + b
+
+result = sum_number(2, 3)
+# {"log": "Calling sum_number...", "result": 5}</pre>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>Salida</h2>
+      {% if resultado is defined %}<div class="result-grid"><div class="result-card" style="flex-direction:column;align-items:flex-start;"><p><strong>log:</strong> {{resultado.result.log}}</p><p><strong>result:</strong> {{resultado.result.result}}</p>{% for e in resultado.explanation %}<p>{{e}}</p>{% endfor %}</div></div>{% endif %}
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_13/exercise_2" class="back-link">← Ejercicio 2</a>
+      <a href="/blocks/block_13" class="block-nav-next">Volver al Bloque 13 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

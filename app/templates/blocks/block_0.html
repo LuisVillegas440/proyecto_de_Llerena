@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="block-page">
+
+  <!-- HEADER DEL BLOQUE -->
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 0</div>
+      <h1>Introducción a la <span class="accent">POO</span></h1>
+      <p class="block-desc">
+        La Programación Orientada a Objetos organiza el software alrededor de objetos
+        que modelan entidades del mundo real. En este bloque aprenderás qué es una clase,
+        qué es un objeto y por qué la POO es la base de los frameworks modernos.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <!-- CONCEPTO PRINCIPAL -->
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>¿Qué es la POO?</h2>
+      <p>
+        En lugar de pensar solo en funciones y pasos, la POO propone modelar el sistema
+        como un conjunto de <strong>clases y objetos</strong> que interactúan entre sí.
+      </p>
+
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🏗️</div>
+          <h3>Clase</h3>
+          <p>Molde o plantilla que define atributos y métodos. Es el <em>plano de una casa</em>.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🏠</div>
+          <h3>Objeto</h3>
+          <p>Instancia de una clase, elemento real creado a partir del molde. Es la <em>casa construida</em>.</p>
+        </div>
+      </div>
+
+      <div class="idea-box">
+        <span class="idea-label">Idea central</span>
+        <p>POO = Modelar la realidad en código</p>
+      </div>
+    </section>
+
+    <!-- EJEMPLO DE CÓDIGO -->
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>Clase vs Objeto en Python</h2>
+      <p>Observa cómo se define una clase y cómo se crea un objeto a partir de ella:</p>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">ejemplo_poo.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">class</span> <span class="cn">Cliente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>, nombre):
+        <span class="self">self</span>.nombre = nombre   <span class="cm"># atributo del objeto</span>
+
+<span class="cm"># Crear objetos (instancias) a partir de la clase</span>
+cli1 = <span class="cn">Cliente</span>(<span class="str">"Daniel"</span>)   <span class="cm"># cli1 es el OBJETO</span>
+cli2 = <span class="cn">Cliente</span>(<span class="str">"Ana"</span>)
+
+<span class="fn">print</span>(cli1.nombre)  <span class="cm"># Daniel</span>
+<span class="fn">print</span>(cli2.nombre)  <span class="cm"># Ana</span></pre>
+      </div>
+
+      <div class="code-notes">
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p><strong>class Cliente</strong> — define la clase (el molde)</p>
+        </div>
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p><strong>cli1 = Cliente("Daniel")</strong> — crea un objeto (instancia)</p>
+        </div>
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p><strong>self.nombre</strong> — guarda el atributo dentro del objeto</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ USAR POO -->
+    <section class="why-section">
+      <div class="section-label">💡 ¿Por qué usar POO?</div>
+      <h2>Ventajas principales</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-num">01</span>
+          <h3>Organización</h3>
+          <p>Estructura programas grandes de forma clara y fácil de entender.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">02</span>
+          <h3>Reutilización</h3>
+          <p>Escribe una clase y úsala en múltiples partes del sistema.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">03</span>
+          <h3>Escalabilidad</h3>
+          <p>El sistema puede crecer sin volverse caótico ni difícil de mantener.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">04</span>
+          <h3>Frameworks reales</h3>
+          <p>Django, Flask, Spring y .NET usan POO intensivamente.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">05</span>
+          <h3>Modelado real</h3>
+          <p>Representa entidades del mundo real directamente en código.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num">06</span>
+          <h3>Mantenimiento</h3>
+          <p>Más fácil modificar o corregir una clase específica sin romper todo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POO VS ESTRUCTURADA -->
+    <section class="compare-section">
+      <div class="section-label">🔍 Comparación</div>
+      <h2>POO vs Programación Estructurada</h2>
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <div class="compare-label">Estructurada</div>
+          <pre class="compare-code"><span class="cm"># Funciones sueltas sin organización</span>
+<span class="kw">def</span> <span class="fn">registrar_cliente</span>():
+    <span class="kw">pass</span>
+
+<span class="kw">def</span> <span class="fn">actualizar_cliente</span>():
+    <span class="kw">pass</span></pre>
+        </div>
+        <div class="compare-card good">
+          <div class="compare-label">POO</div>
+          <pre class="compare-code"><span class="cm"># Todo organizado en objetos</span>
+<span class="kw">class</span> <span class="cn">Cliente</span>:
+    <span class="kw">def</span> <span class="fn">registrar</span>(<span class="self">self</span>):
+        <span class="kw">pass</span>
+    <span class="kw">def</span> <span class="fn">actualizar</span>(<span class="self">self</span>):
+        <span class="kw">pass</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- EJERCICIOS -->
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <p class="exercises-desc">
+        Cada ejercicio aplica un concepto del bloque. Intenta resolverlo antes de ver la solución.
+      </p>
+
+      <div class="exercises-grid">
+        <a href="/Exercises/block_0/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Clases de un sistema</h3>
+          <p>Identifica 5 clases para modelar un sistema de biblioteca.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_0/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Crear objetos</h3>
+          <p>Crea la clase Persona con nombre y edad. Instancia 3 objetos diferentes.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_0/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Clase vs Objeto</h3>
+          <p>Explica con tus palabras la diferencia entre clase y objeto.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN ENTRE BLOQUES -->
+        <a href="/Games/game_0" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>¿Clase o Objeto?</h3>
+            <p>Clasifica conceptos como Clase u Objeto. 10 rondas contra el reloj.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+    <div class="block-nav">
+      <div class="block-nav-empty"></div>
+      <a href="/blocks/block_1" class="block-nav-next">
+        Bloque 01 →
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_18" class="back-link">← Volver al Bloque 20</a>
+      <div class="block-tag">Bloque 20 · Ejercicio 1</div>
+      <h1>Abstracción con <span class="accent">Calculadora</span></h1>
+      <p class="block-desc">Oculta la complejidad interna — el usuario solo ve los métodos, no cómo funcionan por dentro.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span>
+        <p>Crea una clase <strong>Calculadora</strong> con los 4 métodos aritméticos. El usuario la usa sin saber cómo está implementada internamente — eso es abstracción.</p>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🎭</div>
+          <h3>Abstracción</h3>
+          <p>Mostrar <strong>qué hace</strong> un objeto, ocultando <strong>cómo lo hace</strong>. El usuario llama a <code>calc.sumar(5, 3)</code> sin saber que internamente es <code>return a + b</code>.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🔌</div>
+          <h3>Interfaz pública</h3>
+          <p>Los métodos <code>sumar()</code>, <code>restar()</code>, <code>multiplicar()</code> y <code>dividir()</code> son la <strong>interfaz pública</strong> de la clase. La implementación puede cambiar sin afectar al usuario.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Código</div>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block18_exercise_extra.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">class</span> <span class="cn">Calculadora</span>:
+    <span class="kw">def</span> <span class="fn">sumar</span>(<span class="self">self</span>, a, b):        <span class="kw">return</span> a + b
+    <span class="kw">def</span> <span class="fn">restar</span>(<span class="self">self</span>, a, b):       <span class="kw">return</span> a - b
+    <span class="kw">def</span> <span class="fn">multiplicar</span>(<span class="self">self</span>, a, b):  <span class="kw">return</span> a * b
+    <span class="kw">def</span> <span class="fn">dividir</span>(<span class="self">self</span>, a, b):
+        <span class="kw">if</span> b == <span class="num">0</span>:
+            <span class="kw">raise</span> ValueError(<span class="str">"Cannot divide by zero"</span>)
+        <span class="kw">return</span> a / b
+
+calc = <span class="cn">Calculadora</span>()
+<span class="fn">print</span>(calc.<span class="fn">sumar</span>(<span class="num">5</span>, <span class="num">3</span>))       <span class="cm"># 8</span>
+<span class="fn">print</span>(calc.<span class="fn">restar</span>(<span class="num">10</span>, <span class="num">4</span>))     <span class="cm"># 6</span>
+<span class="fn">print</span>(calc.<span class="fn">multiplicar</span>(<span class="num">6</span>, <span class="num">7</span>)) <span class="cm"># 42</span>
+<span class="fn">print</span>(calc.<span class="fn">dividir</span>(<span class="num">20</span>, <span class="num">4</span>))    <span class="cm"># 5.0</span></pre>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>{{ resultado.concept }}</h2>
+      <div class="result-grid">
+        <div class="result-card">
+          <span class="result-num">➕</span>
+          <div><h3>sumar(5, 3)</h3><p>Resultado: <strong>{{ resultado.sum }}</strong></p></div>
+        </div>
+        <div class="result-card">
+          <span class="result-num">➖</span>
+          <div><h3>restar(10, 4)</h3><p>Resultado: <strong>{{ resultado.subtraction }}</strong></p></div>
+        </div>
+        <div class="result-card">
+          <span class="result-num">✖️</span>
+          <div><h3>multiplicar(6, 7)</h3><p>Resultado: <strong>{{ resultado.multiply }}</strong></p></div>
+        </div>
+        <div class="result-card">
+          <span class="result-num">➗</span>
+          <div><h3>dividir(20, 4)</h3><p>Resultado: <strong>{{ resultado.divide }}</strong></p></div>
+        </div>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_18" class="back-link">← Volver al Bloque</a>
+      <a href="/Exercises/block_18/exercise_2" class="block-nav-next">Ejercicio 2 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

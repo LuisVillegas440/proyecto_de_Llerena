@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 20</div>
+      <h1>Principios POO Extra <span class="accent">Avanzados</span></h1>
+      <p class="block-desc">
+        Aplica abstracción, encapsulamiento, herencia y polimorfismo en ejercicios completos.
+      </p>
+    </div>
+  </div>
+
+  <div class="block-content">
+
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>Los pilares de la POO</h2>
+
+      <div class="concept-cards">
+
+        <div class="concept-card teal">
+          <div class="concept-icon">🧱</div>
+          <h3>Herencia y abstracción</h3>
+          <p>
+            La herencia permite reutilizar código desde una clase padre,
+            mientras que la abstracción oculta la complejidad interna.
+          </p>
+        </div>
+
+        <div class="concept-card blue">
+          <div class="concept-icon">🎭</div>
+          <h3>Polimorfismo</h3>
+          <p>
+            El polimorfismo permite que diferentes clases respondan de manera
+            distinta al mismo método.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>POO avanzada en acción</h2>
+
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+          <span class="code-filename">poo_avanzada.py</span>
+        </div>
+
+        <pre class="code-body"><span class='kw'>class</span> <span class='cn'>Animal</span>:
+
+    <span class='kw'>def</span> <span class='fn'>hablar</span>(<span class='self'>self</span>):
+        <span class='kw'>raise</span> NotImplementedError
+
+<span class='kw'>class</span> <span class='cn'>Perro</span>(<span class='cn'>Animal</span>):
+
+    <span class='kw'>def</span> <span class='fn'>hablar</span>(<span class='self'>self</span>):
+        <span class='kw'>return</span> <span class='str'>'Guau!'</span>
+
+<span class='kw'>class</span> <span class='cn'>Gato</span>(<span class='cn'>Animal</span>):
+
+    <span class='kw'>def</span> <span class='fn'>hablar</span>(<span class='self'>self</span>):
+        <span class='kw'>return</span> <span class='str'>'Miau!'</span>
+
+<span class='cm'># Polimorfismo</span>
+<span class='kw'>for</span> animal <span class='kw'>in</span> [<span class='cn'>Perro</span>(), <span class='cn'>Gato</span>()]:
+
+    <span class='fn'>print</span>(animal.<span class='fn'>hablar</span>())</pre>
+      </div>
+
+      <div class="code-notes">
+
+        <div class="note">
+          <span class="note-dot teal"></span>
+          <p>La herencia permite reutilizar atributos y métodos entre clases</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot blue"></span>
+          <p>El polimorfismo hace posible usar un mismo método con diferentes resultados</p>
+        </div>
+
+        <div class="note">
+          <span class="note-dot purple"></span>
+          <p>La abstracción ayuda a diseñar sistemas más organizados y mantenibles</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+
+      <div class="exercises-grid">
+
+        <a href="/Exercises/block_18/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Clases base</h3>
+          <p>Crea una clase abstracta y hereda nuevas clases desde ella.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_18/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Encapsulamiento</h3>
+          <p>Protege atributos usando getters y setters en Python.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_18/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>Polimorfismo</h3>
+          <p>Implementa métodos con diferentes comportamientos según la clase.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_18/exercise_4" class="exercise-card">
+          <div class="exercise-num">Ejercicio 4</div>
+          <h3>Herencia múltiple</h3>
+          <p>Combina funcionalidades heredadas desde varias clases.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_18/exercise_5" class="exercise-card">
+          <div class="exercise-num">Ejercicio 5</div>
+          <h3>Clases avanzadas</h3>
+          <p>Construye un sistema usando varios principios POO juntos.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+
+        <a href="/Exercises/block_18/exercise_6" class="exercise-card">
+          <div class="exercise-num">Ejercicio 6</div>
+          <h3>Proyecto práctico</h3>
+          <p>Aplica abstracción, herencia y polimorfismo en un caso real.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_18" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>POO: ¿qué concepto aplica?</h3>
+            <p>Identifica qué pilar de la POO aplica: herencia, encapsulamiento...</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_20" class="back-link">← Bloque 19</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

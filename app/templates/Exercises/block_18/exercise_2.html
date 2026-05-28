@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/blocks/block_18" class="back-link">← Volver al Bloque 20</a>
+      <div class="block-tag">Bloque 20 · Ejercicio 2</div>
+      <h1>Encapsulamiento con <span class="accent">Cuenta</span></h1>
+      <p class="block-desc">Protege el saldo con doble guión bajo — solo accesible mediante métodos controlados.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📋 Enunciado</div>
+      <h2>¿Qué se pide?</h2>
+      <div class="idea-box"><span class="idea-label">Ejercicio</span>
+        <p>Crea una clase <strong>Cuenta</strong> con <code>__saldo</code> privado. Solo se puede leer con <code>ver_saldo()</code> y modificar con <code>depositar()</code> / <code>retirar()</code>.</p>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">💡 Concepto clave</div>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">🔒</div>
+          <h3>Atributo privado (__)</h3>
+          <p><code>self.__saldo</code> — el doble guión bajo hace que Python renombre el atributo internamente (<em>name mangling</em>). Acceder directamente desde fuera lanza <strong>AttributeError</strong>.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🛡️</div>
+          <h3>Métodos de acceso</h3>
+          <p><code>depositar()</code> valida que el valor sea positivo. <code>retirar()</code> valida que no supere el saldo. Así el objeto <strong>siempre queda en un estado válido</strong>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Código</div>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">block18_exercise_extra.py</span>
+        </div>
+        <pre class="code-body"><span class="kw">class</span> <span class="cn">Cuenta</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="self">self</span>):
+        <span class="self">self</span>.__saldo = <span class="num">0</span>   <span class="cm"># privado</span>
+
+    <span class="kw">def</span> <span class="fn">depositar</span>(<span class="self">self</span>, valor):
+        <span class="kw">if</span> valor <= <span class="num">0</span>:
+            <span class="kw">raise</span> ValueError(<span class="str">"Must be positive"</span>)
+        <span class="self">self</span>.__saldo += valor
+
+    <span class="kw">def</span> <span class="fn">retirar</span>(<span class="self">self</span>, valor):
+        <span class="kw">if</span> valor > <span class="self">self</span>.__saldo:
+            <span class="kw">raise</span> ValueError(<span class="str">"Insufficient funds"</span>)
+        <span class="self">self</span>.__saldo -= valor
+
+    <span class="kw">def</span> <span class="fn">ver_saldo</span>(<span class="self">self</span>): <span class="kw">return</span> <span class="self">self</span>.__saldo
+
+cuenta = <span class="cn">Cuenta</span>()
+cuenta.<span class="fn">depositar</span>(<span class="num">100</span>)
+cuenta.<span class="fn">depositar</span>(<span class="num">50</span>)
+cuenta.<span class="fn">retirar</span>(<span class="num">30</span>)
+<span class="fn">print</span>(cuenta.<span class="fn">ver_saldo</span>())  <span class="cm"># 120</span>
+<span class="cm"># cuenta.__saldo → AttributeError!</span></pre>
+      </div>
+    </section>
+    <section class="concept-section">
+      <div class="section-label">✅ Resultado</div>
+      <h2>{{ resultado.concept }}</h2>
+      <div class="result-grid" style="grid-template-columns:1fr;">
+        <div class="result-card">
+          <span class="result-num">💰</span>
+          <div>
+            <h3>Saldo final</h3>
+            <p>depositar(100) + depositar(50) − retirar(30) = <strong>${{ resultado.saldo }}</strong></p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;">
+        {% for exp in resultado.explanation %}
+        <div class="idea-box" style="margin-bottom:0.75rem;">
+          <p>{{ exp }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/Exercises/block_18/exercise_1" class="back-link">← Ejercicio 1</a>
+      <a href="/Exercises/block_18/exercise_3" class="block-nav-next">Ejercicio 3 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

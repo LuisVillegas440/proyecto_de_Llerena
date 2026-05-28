@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="block-page">
+  <div class="block-hero">
+    <div class="block-hero-inner">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="block-tag">Bloque 04</div>
+      <h1>Entrada y <span class="accent">Salida</span></h1>
+      <p class="block-desc">Aprende a manejar datos de entrada (input) y salida (print / f-strings), y por qué en Flask los datos vienen del formulario HTML.</p>
+    </div>
+  </div>
+  <div class="block-content">
+    <section class="concept-section">
+      <div class="section-label">📖 Concepto</div>
+      <h2>input() en consola vs Flask</h2>
+      <div class="concept-cards">
+        <div class="concept-card teal">
+          <div class="concept-icon">⌨️</div>
+          <h3>Consola (input)</h3>
+          <p><code>input()</code> detiene la ejecución y espera que el usuario escriba algo. Siempre retorna un <code>str</code> — debes convertir con <code>int()</code> o <code>float()</code>.</p>
+        </div>
+        <div class="concept-card blue">
+          <div class="concept-icon">🌐</div>
+          <h3>Flask (request.form)</h3>
+          <p>En Flask, los datos vienen de un formulario HTML via <code>request.form['campo']</code>. No existe <code>input()</code> en el servidor — el usuario escribe en el navegador.</p>
+        </div>
+      </div>
+    </section>
+    <section class="code-section">
+      <div class="section-label">💻 Ejemplo de código</div>
+      <h2>f-strings y conversión de tipos</h2>
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+          <span class="code-filename">input_output.py</span>
+        </div>
+        <pre class="code-body"><span class="cm"># f-strings: la forma moderna de formatear texto</span>
+name = <span class="str">"Daniel"</span>
+age  = <span class="num">20</span>
+<span class="fn">print</span>(<span class="str">f"Hello {name}, you are {age} years old."</span>)
+
+<span class="cm"># CUIDADO: input() siempre retorna str</span>
+number = <span class="str">"20"</span>             <span class="cm"># simula input()</span>
+<span class="fn">print</span>(number + <span class="str">"5"</span>)       <span class="cm"># "205" ← concatenación, no suma!</span>
+<span class="fn">print</span>(<span class="fn">int</span>(number) + <span class="num">5</span>)    <span class="cm"># 25   ← conversión correcta</span>
+
+<span class="cm"># Operaciones con dos números</span>
+n1, n2 = <span class="num">15.5</span>, <span class="num">4.5</span>
+<span class="fn">print</span>(<span class="str">f"Suma:    {n1 + n2}"</span>)
+<span class="fn">print</span>(<span class="str">f"Promedio: {(n1 + n2) / 2}"</span>)</pre>
+      </div>
+      <div class="code-notes">
+        <div class="note"><span class="note-dot teal"></span><p><code>input()</code> siempre retorna <strong>str</strong> — convierte con <code>int()</code> o <code>float()</code> antes de operar</p></div>
+        <div class="note"><span class="note-dot blue"></span><p>Las <strong>f-strings</strong> (<code>f"Hola {variable}"</code>) son la forma más legible de formatear texto en Python moderno</p></div>
+        <div class="note"><span class="note-dot purple"></span><p>En Flask usamos <code>request.form['campo']</code> en lugar de <code>input()</code></p></div>
+      </div>
+    </section>
+    <section class="exercises-section">
+      <div class="section-label">📝 Ejercicios propuestos</div>
+      <h2>Pon en práctica lo aprendido</h2>
+      <div class="exercises-grid">
+        <a href="/Exercises/block_4/exercise_1" class="exercise-card">
+          <div class="exercise-num">Ejercicio 1</div>
+          <h3>Saludo con f-string</h3>
+          <p>Genera un mensaje de saludo personalizado usando nombre y edad con f-strings.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_4/exercise_2" class="exercise-card">
+          <div class="exercise-num">Ejercicio 2</div>
+          <h3>Suma y promedio</h3>
+          <p>Calcula la suma y el promedio de dos números float.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Exercises/block_4/exercise_3" class="exercise-card">
+          <div class="exercise-num">Ejercicio 3</div>
+          <h3>El problema del input()</h3>
+          <p>Demuestra qué pasa cuando no conviertes el resultado de input() antes de operar.</p>
+          <span class="exercise-link">Ver ejercicio →</span>
+        </a>
+        <a href="/Games/game_4" class="exercise-card game-card">
+          <div class="exercise-num">🎮</div>
+          <div style="flex:1;">
+            <h3>¿Qué imprime?</h3>
+            <p>Lee código con f-strings y tipos y elige la salida correcta.</p>
+          </div>
+          <span class="exercise-link" style="flex-shrink:0;">Jugar →</span>
+        </a>
+      </div>
+    </section>
+    <div class="block-nav">
+      <a href="/blocks/block_3" class="back-link">← Bloque 03</a>
+      <a href="/blocks/block_5" class="block-nav-next">Bloque 05 →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
